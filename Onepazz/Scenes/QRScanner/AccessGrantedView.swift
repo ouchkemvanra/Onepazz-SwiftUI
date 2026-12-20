@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct AccessGrantedView: View {
+    @CurrentTheme var theme
+
     @Environment(\.dismiss) var dismiss
     let gymName: String
 
@@ -18,7 +20,7 @@ struct AccessGrantedView: View {
             // Checkmark circle
             ZStack {
                 Circle()
-                    .fill(Color(red: 0.4, green: 0.73, blue: 0.82))
+                    .fill(Color(theme.colors.secondary))
                     .frame(width: 200, height: 200)
 
                 Image(systemName: "checkmark")
@@ -30,13 +32,13 @@ struct AccessGrantedView: View {
             // Access Granted text
             Text("access_granted".localized)
                 .font(.system(size: 28, weight: .semibold))
-                .foregroundColor(.black)
+                .foregroundColor(Color(theme.colors.textPrimary))
                 .padding(.bottom, 16)
 
             // Subtitle text
             Text("access_granted_message".localized(gymName))
                 .font(.system(size: 16, weight: .regular))
-                .foregroundColor(.black.opacity(0.6))
+                .foregroundColor(Color(theme.colors.textSecondary))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
 
@@ -48,16 +50,16 @@ struct AccessGrantedView: View {
             } label: {
                 Text("done".localized)
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Color(theme.colors.onPrimary))
                     .frame(maxWidth: .infinity)
                     .frame(height: 56)
-                    .background(Color(red: 0.15, green: 0.24, blue: 0.29))
+                    .background(Color(theme.colors.primary))
                     .cornerRadius(12)
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 40)
         }
-        .background(Color.white)
+        .background(Color(theme.colors.background))
     }
 }
 

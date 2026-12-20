@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct PaymentSuccessView: View {
+    @CurrentTheme var theme
+
     @Environment(\.dismiss) private var dismiss
 
     let purchaseDate: String
@@ -23,25 +25,25 @@ struct PaymentSuccessView: View {
             // Success Icon
             ZStack {
                 Circle()
-                    .fill(Color(red: 0.22, green: 0.31, blue: 0.35))
+                    .fill(Color(theme.colors.primary))
                     .frame(width: 160, height: 160)
 
                 Image(systemName: "checkmark")
                     .font(.system(size: 70, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Color(theme.colors.onPrimary))
             }
             .padding(.bottom, 40)
 
             // Title
             Text("Payment Success")
                 .font(.system(size: 28, weight: .bold))
-                .foregroundColor(AppColor.textPrimary)
+                .foregroundColor(Color(theme.colors.textPrimary))
                 .padding(.bottom, 8)
 
             // Subtitle
             Text("You are now become our \(subscriptionType)")
                 .font(.system(size: 15, weight: .regular))
-                .foregroundColor(AppColor.textSecondary)
+                .foregroundColor(Color(theme.colors.textSecondary))
                 .padding(.bottom, 40)
 
             // Transaction Details
@@ -62,12 +64,12 @@ struct PaymentSuccessView: View {
             }) {
                 Text("Done")
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Color(theme.colors.onPrimary))
                     .frame(maxWidth: .infinity)
                     .frame(height: 56)
                     .background(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(Color(red: 0.22, green: 0.31, blue: 0.35))
+                            .fill(Color(theme.colors.primary))
                     )
             }
             .padding(.horizontal, 32)
@@ -82,6 +84,8 @@ struct PaymentSuccessView: View {
 // MARK: - Transaction Row
 
 struct TransactionRow: View {
+    @CurrentTheme var theme
+
     let label: String
     let value: String
 
@@ -89,13 +93,13 @@ struct TransactionRow: View {
         HStack {
             Text(label)
                 .font(.system(size: 15, weight: .regular))
-                .foregroundColor(AppColor.textSecondary)
+                .foregroundColor(Color(theme.colors.textSecondary))
 
             Spacer()
 
             Text(value)
                 .font(.system(size: 15, weight: .medium))
-                .foregroundColor(AppColor.textPrimary)
+                .foregroundColor(Color(theme.colors.textPrimary))
         }
     }
 }

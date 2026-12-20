@@ -107,11 +107,11 @@ The app has a sophisticated theme system supporting unlimited custom themes:
 - **ThemeManager**: `@ObservableObject` that manages current theme
 - **ColorPalette**: Comprehensive color system with semantic colors
 - **Built-in themes**: Light, Dark, Ocean
-- **Usage**: Access via `@Environment(\.theme) var theme`
+- **Usage**: Access via `@CurrentTheme var theme` (redraws the view when the user switches theme)
 
 ```swift
 // Example usage
-@Environment(\.theme) var theme
+@CurrentTheme var theme
 
 var body: some View {
     Text("Hello")
@@ -614,7 +614,7 @@ class Mock[Feature]Repository: [Feature]RepositoryProtocol {
 
 ### Common Issues
 1. **Tab bar overlapping content**: Add `.padding(.bottom, 100)` to ScrollView content
-2. **Theme not updating**: Ensure view has `@Environment(\.theme) var theme`
+2. **Theme not updating**: Ensure view has `@CurrentTheme var theme` (not `@Environment(\.theme)`, which doesn't redraw on a switch)
 3. **Colors too similar**: Use `surfaceVariant` instead of `surface` or `card`
 
 ---

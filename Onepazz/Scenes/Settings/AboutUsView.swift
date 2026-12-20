@@ -10,7 +10,7 @@ import MapKit
 
 struct AboutUsView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
     @State private var region = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 11.5564, longitude: 104.9282), // Phnom Penh coordinates
         span: MKCoordinateSpan(latitudeDelta: 0.02, longitudeDelta: 0.02)

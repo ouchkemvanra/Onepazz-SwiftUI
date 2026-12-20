@@ -30,3 +30,18 @@ extension URLSession {
         return URLSession(configuration: config)
     }
 }
+
+extension Data {
+    /// URLSession hands URLProtocol the body as a stream, so tests read it back here.
+    init(reading stream: InputStream) {
+        self.init()
+        stream.open()
+        defer { stream.close() }
+        var buffer = [UInt8](repeating: 0, count: 1024)
+        while stream.hasBytesAvailable {
+            let count = stream.read(&buffer, maxLength: buffer.count)
+            guard count > 0 else { break }
+            append(buffer, count: count)
+        }
+    }
+}

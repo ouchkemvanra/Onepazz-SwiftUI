@@ -63,6 +63,8 @@ struct GymDetailView: View {
 // MARK: - Hero Carousel
 
 struct HeroCarouselView: View {
+    @CurrentTheme var theme
+
     let images: [String]
     @Binding var selectedIndex: Int
 
@@ -72,11 +74,11 @@ struct HeroCarouselView: View {
                 ForEach(Array(images.enumerated()), id: \.offset) { index, imageName in
                     GeometryReader { geo in
                         Rectangle()
-                            .fill(Color.gray.opacity(0.3))
+                            .fill(Color(theme.colors.surfaceVariant))
                             .overlay(
                                 Image(systemName: "photo")
                                     .font(.system(size: 50))
-                                    .foregroundColor(.gray.opacity(0.5))
+                                    .foregroundColor(Color(theme.colors.textTertiary))
                             )
                             .frame(width: geo.size.width, height: geo.size.height)
                     }
@@ -90,39 +92,41 @@ struct HeroCarouselView: View {
             HStack(spacing: 6) {
                 ForEach(0..<images.count, id: \.self) { index in
                     Circle()
-                        .fill(index == selectedIndex ? Color.black : Color.gray.opacity(0.3))
+                        .fill(index == selectedIndex ? Color(theme.colors.primary) : Color(theme.colors.surfaceVariant))
                         .frame(width: 6, height: 6)
                 }
             }
             .padding(.vertical, Spacing.m)
         }
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(Color(theme.colors.surface))
     }
 }
 
 // MARK: - Gym Info Section
 
 struct GymInfoSection: View {
+    @CurrentTheme var theme
+
     let gym: GymDetail
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             Text(gym.name)
                 .appFont(.title2)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
 
             Text(gym.ownerName)
                 .appFont(.subhead)
-                .foregroundStyle(AppColor.textSecondary)
+                .foregroundStyle(Color(theme.colors.textSecondary))
 
             VStack(alignment: .leading, spacing: Spacing.s) {
                 Text("about".localized)
                     .appFont(.headline)
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textPrimary))
 
                 Text(gym.about)
                     .appFont(.subhead)
-                    .foregroundStyle(AppColor.textSecondary)
+                    .foregroundStyle(Color(theme.colors.textSecondary))
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.top, Spacing.s)
@@ -133,25 +137,27 @@ struct GymInfoSection: View {
 // MARK: - Facilities Section
 
 struct FacilitiesSection: View {
+    @CurrentTheme var theme
+
     let facilities: [Facility]
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             Text("facilities".localized)
                 .appFont(.subhead)
-                .foregroundStyle(AppColor.textSecondary)
+                .foregroundStyle(Color(theme.colors.textSecondary))
 
             VStack(spacing: Spacing.m) {
                 ForEach(facilities) { facility in
                     HStack(spacing: Spacing.l) {
                         Image(systemName: facility.iconName)
                             .font(.system(size: 24))
-                            .foregroundStyle(AppColor.textPrimary)
+                            .foregroundStyle(Color(theme.colors.textPrimary))
                             .frame(width: 32)
 
                         Text(facility.name)
                             .appFont(.body)
-                            .foregroundStyle(AppColor.textPrimary)
+                            .foregroundStyle(Color(theme.colors.textPrimary))
 
                         Spacer()
                     }
@@ -164,28 +170,30 @@ struct FacilitiesSection: View {
 // MARK: - Class Schedule Section
 
 struct ClassScheduleSection: View {
+    @CurrentTheme var theme
+
     let schedules: [ClassSchedule]
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.l) {
             Text("class_schedule".localized)
                 .appFont(.headline)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
 
             VStack(alignment: .leading, spacing: Spacing.l) {
                 ForEach(schedules) { schedule in
                     VStack(alignment: .leading, spacing: Spacing.xs) {
                         Text(schedule.className)
                             .appFont(.body)
-                            .foregroundStyle(AppColor.textPrimary)
+                            .foregroundStyle(Color(theme.colors.textPrimary))
 
                         Text("day".localized(schedule.days))
                             .appFont(.subhead)
-                            .foregroundStyle(AppColor.textSecondary)
+                            .foregroundStyle(Color(theme.colors.textSecondary))
 
                         Text("time".localized(schedule.time))
                             .appFont(.subhead)
-                            .foregroundStyle(AppColor.textSecondary)
+                            .foregroundStyle(Color(theme.colors.textSecondary))
                     }
                 }
             }
@@ -196,28 +204,30 @@ struct ClassScheduleSection: View {
 // MARK: - Opening Hours Section
 
 struct OpeningHoursSection: View {
+    @CurrentTheme var theme
+
     let openingHours: OpeningHours
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             Text("opening_hour".localized)
                 .appFont(.headline)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(openingHours.status)
                     .appFont(.subhead)
-                    .foregroundStyle(AppColor.textSecondary)
+                    .foregroundStyle(Color(theme.colors.textSecondary))
 
                 Text("from_to_time".localized(openingHours.openTime, openingHours.closeTime))
                     .appFont(.body)
                     .fontWeight(.semibold)
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textPrimary))
 
                 if let note = openingHours.note {
                     Text(note)
                         .appFont(.footnote)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -228,13 +238,15 @@ struct OpeningHoursSection: View {
 // MARK: - Rating and Reviews Section
 
 struct RatingReviewsSection: View {
+    @CurrentTheme var theme
+
     let reviews: [Review]
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.l) {
             Text("rating_reviews".localized)
                 .appFont(.headline)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
 
             VStack(spacing: Spacing.l) {
                 ForEach(reviews) { review in
@@ -247,28 +259,30 @@ struct RatingReviewsSection: View {
 }
 
 struct ReviewCard: View {
+    @CurrentTheme var theme
+
     let review: Review
 
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.m) {
             Circle()
-                .fill(Color.gray.opacity(0.3))
+                .fill(Color(theme.colors.surfaceVariant))
                 .frame(width: 48, height: 48)
                 .overlay(
                     Image(systemName: "person.fill")
                         .font(.system(size: 20))
-                        .foregroundColor(.gray.opacity(0.5))
+                        .foregroundColor(Color(theme.colors.textTertiary))
                 )
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(review.userName)
                     .appFont(.headline)
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textPrimary))
 
                 HStack(spacing: 2) {
                     Text("rating".localized(String(format: "%.1f", review.rating)))
                         .appFont(.caption)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
 
                     ForEach(0..<5) { index in
                         Image(systemName: index < Int(review.rating) ? "star.fill" : "star")
@@ -279,7 +293,7 @@ struct ReviewCard: View {
 
                 Text(review.comment)
                     .appFont(.subhead)
-                    .foregroundStyle(AppColor.textSecondary)
+                    .foregroundStyle(Color(theme.colors.textSecondary))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -288,7 +302,7 @@ struct ReviewCard: View {
         .padding(Spacing.l)
         .background(
             RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
-                .fill(Color(.systemGray6))
+                .fill(Color(theme.colors.surface))
         )
     }
 }
@@ -296,6 +310,8 @@ struct ReviewCard: View {
 // MARK: - Get Direction Button
 
 struct GetDirectionButton: View {
+    @CurrentTheme var theme
+
     let address: String
 
     var body: some View {
@@ -305,12 +321,12 @@ struct GetDirectionButton: View {
             HStack(spacing: Spacing.m) {
                 Image(systemName: "mappin.circle")
                     .font(.system(size: 24))
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textPrimary))
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(address)
                         .appFont(.body)
-                        .foregroundStyle(AppColor.textPrimary)
+                        .foregroundStyle(Color(theme.colors.textPrimary))
                         .lineLimit(2)
                 }
 
@@ -321,18 +337,18 @@ struct GetDirectionButton: View {
                 } label: {
                     Text("get_direction".localized)
                         .appFont(.subhead)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color(theme.colors.onPrimary))
                         .padding(.horizontal, Spacing.l)
                         .padding(.vertical, Spacing.m)
                         .background(
                             RoundedRectangle(cornerRadius: Radius.s, style: .continuous)
-                                .fill(Color(.darkGray))
+                                .fill(Color(theme.colors.primary))
                         )
                 }
             }
             .padding(.horizontal, Spacing.xl)
             .padding(.vertical, Spacing.l)
-            .background(Color(.systemBackground))
+            .background(Color(theme.colors.background))
         }
     }
 }

@@ -131,3 +131,48 @@
 // Tab Bar
 "home" = "Home";
 "settings" = "Settings";
+
+// Settings
+"language" = "Language";
+"language_footer" = "The app switches language right away. Your choice is saved on this device.";
+"notifications" = "Notifications";
+"checkin_reminders" = "Check-in reminders";
+"checkin_reminders_description" = "A reminder on the days you usually train.";
+"membership_updates" = "Membership updates";
+"membership_updates_description" = "Renewals, expiry dates and payment receipts.";
+"promotions" = "Promotions";
+"promotions_description" = "Offers and news from partner gyms and clubs.";
+"notifications_footer" = "These preferences are saved on this device.";
+"plan_and_pricing" = "Plan and Pricing";
+"info" = "Info";
+"our_story" = "Our Story";
+"terms_and_conditions" = "Terms and Conditions";
+"social" = "Social";
+"sign_out" = "Sign out";
+"sign_out_confirm_title" = "Sign out?";
+"sign_out_confirm_message" = "You'll need to verify your phone number again to sign back in.";
+"cancel" = "Cancel";
+"version_format" = "Version %@";
+"placeholder_notice" = "Placeholder text. Replace with the final copy before release.";
+
+// Our Story (placeholder copy)
+"our_story_beginning_title" = "How it started";
+"our_story_beginning_body" = "Onepazz started with a simple idea: staying active shouldn't depend on which gym is closest to home. [Placeholder: add the founding story.]";
+"our_story_mission_title" = "Our mission";
+"our_story_mission_body" = "We bring gyms, pools and sport clubs together under one membership, so you can train wherever your day takes you. [Placeholder: add the mission statement.]";
+"our_story_today_title" = "Where we are today";
+"our_story_today_body" = "Today Onepazz partners with gyms and sport clubs across Phnom Penh, and we keep adding more. [Placeholder: add current numbers and milestones.]";
+
+// Terms and Conditions (placeholder copy)
+"terms_acceptance_title" = "1. Acceptance of terms";
+"terms_acceptance_body" = "[Placeholder] By creating an account or using Onepazz, you agree to these terms. Replace this section with the final legal text.";
+"terms_membership_title" = "2. Membership";
+"terms_membership_body" = "[Placeholder] Describe membership plans, eligibility, renewal and cancellation here.";
+"terms_checkin_title" = "3. Check-in and partner rules";
+"terms_checkin_body" = "[Placeholder] Describe QR check-in, visit limits and partner gym rules here.";
+"terms_payments_title" = "4. Payments and refunds";
+"terms_payments_body" = "[Placeholder] Describe billing, accepted payment methods and the refund policy here.";
+"terms_privacy_title" = "5. Privacy";
+"terms_privacy_body" = "[Placeholder] Summarize how personal data is collected and used, and link to the privacy policy.";
+"terms_contact_title" = "6. Contact";
+"terms_contact_body" = "[Placeholder] Add the support phone number, email and Telegram for questions about these terms.";

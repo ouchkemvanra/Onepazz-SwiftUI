@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct PaymentView: View {
+    @CurrentTheme var theme
+
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel: PaymentViewModel
     let selectedPlan: SubscriptionPlan
@@ -24,7 +26,7 @@ struct PaymentView: View {
                     // Title
                     Text("payment".localized)
                         .font(.system(size: 34, weight: .bold))
-                        .foregroundColor(.black)
+                        .foregroundColor(Color(theme.colors.textPrimary))
                         .padding(.horizontal, 16)
                         .padding(.top, 16)
 
@@ -53,31 +55,31 @@ struct PaymentView: View {
                         HStack {
                             Text("subscription_price".localized)
                                 .font(.system(size: 15, weight: .regular))
-                                .foregroundColor(.gray)
+                                .foregroundColor(Color(theme.colors.textSecondary))
                             Spacer()
                             Text(selectedPlan.price)
                                 .font(.system(size: 15, weight: .regular))
-                                .foregroundColor(.black)
+                                .foregroundColor(Color(theme.colors.textPrimary))
                         }
 
                         HStack {
                             Text("vat".localized)
                                 .font(.system(size: 15, weight: .regular))
-                                .foregroundColor(.gray)
+                                .foregroundColor(Color(theme.colors.textSecondary))
                             Spacer()
                             Text("$0.34")
                                 .font(.system(size: 15, weight: .regular))
-                                .foregroundColor(.black)
+                                .foregroundColor(Color(theme.colors.textPrimary))
                         }
 
                         HStack {
                             Text("total".localized)
                                 .font(.system(size: 15, weight: .semibold))
-                                .foregroundColor(.black)
+                                .foregroundColor(Color(theme.colors.textPrimary))
                             Spacer()
                             Text(viewModel.totalPrice)
                                 .font(.system(size: 15, weight: .semibold))
-                                .foregroundColor(.black)
+                                .foregroundColor(Color(theme.colors.textPrimary))
                         }
                     }
                     .padding(.horizontal, 16)
@@ -86,7 +88,7 @@ struct PaymentView: View {
                     // Instructions
                     Text("payment_instructions".localized)
                         .font(.system(size: 13, weight: .regular))
-                        .foregroundColor(.gray)
+                        .foregroundColor(Color(theme.colors.textSecondary))
                         .padding(.horizontal, 16)
                         .padding(.top, 24)
 
@@ -96,35 +98,35 @@ struct PaymentView: View {
                         HStack(spacing: 8) {
                             Text("account_holder_name".localized)
                                 .font(.system(size: 13, weight: .regular))
-                                .foregroundColor(.gray)
+                                .foregroundColor(Color(theme.colors.textSecondary))
 
                             Text("Kemvanra Ouch")
                                 .font(.system(size: 15, weight: .regular))
-                                .foregroundColor(.black)
+                                .foregroundColor(Color(theme.colors.textPrimary))
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 16)
                         .background(
                             RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                                .stroke(Color(theme.colors.surfaceVariant), lineWidth: 1)
                         )
 
                         // Transaction ID
                         HStack(spacing: 8) {
                             Text("txn_id".localized)
                                 .font(.system(size: 13, weight: .regular))
-                                .foregroundColor(.gray)
+                                .foregroundColor(Color(theme.colors.textSecondary))
 
                             TextField("", text: $viewModel.transactionId)
                                 .font(.system(size: 15, weight: .regular))
-                                .foregroundColor(.black)
+                                .foregroundColor(Color(theme.colors.textPrimary))
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 16)
                         .background(
                             RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                                .stroke(Color(theme.colors.surfaceVariant), lineWidth: 1)
                         )
                     }
                     .padding(.horizontal, 16)
@@ -139,10 +141,10 @@ struct PaymentView: View {
             } label: {
                 Text("pay".localized)
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Color(theme.colors.onPrimary))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(Color.black)
+                    .background(Color(theme.colors.primary))
                     .cornerRadius(12)
             }
             .padding(.horizontal, 16)
@@ -150,12 +152,12 @@ struct PaymentView: View {
             .disabled(viewModel.isLoading || viewModel.transactionId.isEmpty)
             .opacity(viewModel.isLoading || viewModel.transactionId.isEmpty ? 0.5 : 1.0)
         }
-        .background(Color(red: 0.96, green: 0.96, blue: 0.96))
+        .background(Color(theme.colors.background))
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Color(red: 0.96, green: 0.96, blue: 0.96), for: .navigationBar)
+        .toolbarBackground(Color(theme.colors.background), for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .tint(.black)
+        .tint(Color(theme.colors.textPrimary))
         .loadingOverlay($viewModel.isLoading, message: "processing".localized)
         .alert("error".localized, isPresented: .constant(viewModel.errorMessage != nil)) {
             Button("try_again".localized) {
@@ -172,6 +174,8 @@ struct PaymentView: View {
 // MARK: - Bank Card
 
 struct BankCard: View {
+    @CurrentTheme var theme
+
     let bankName: String
     let accountNumber: String?
     let isSelected: Bool
@@ -183,12 +187,12 @@ struct BankCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(bankName)
                         .font(.system(size: 17, weight: .semibold))
-                        .foregroundColor(isSelected ? .white : .black.opacity(0.4))
+                        .foregroundColor(isSelected ? .white : Color(theme.colors.textSecondary))
 
                     if let accountNumber = accountNumber {
                         Text(accountNumber)
                             .font(.system(size: 13, weight: .regular))
-                            .foregroundColor(isSelected ? .white.opacity(0.8) : .gray.opacity(0.4))
+                            .foregroundColor(isSelected ? .white.opacity(0.8) : Color(theme.colors.textTertiary))
                     }
                 }
 
@@ -203,11 +207,11 @@ struct BankCard: View {
             .padding(16)
             .background(
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(isSelected ? Color(red: 0.3, green: 0.5, blue: 0.6) : Color.white)
+                    .fill(isSelected ? Color(theme.colors.brandPrimary) : Color(theme.colors.surface))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .stroke(isSelected ? Color.clear : Color.gray.opacity(0.3), lineWidth: 1)
+                    .stroke(isSelected ? Color.clear : Color(theme.colors.surfaceVariant), lineWidth: 1)
             )
             .opacity(isSelected ? 1.0 : 0.6)
         }

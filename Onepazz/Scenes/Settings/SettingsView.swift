@@ -8,95 +8,128 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @EnvironmentObject var env: AppEnvironment
+    @CurrentTheme var theme
+    @StateObject private var viewModel: SettingsViewModel
+    @ObservedObject private var languageManager = LanguageManager.shared
+
+    init(authRepository: any AuthRepositoryProtocol, sessionManager: any SessionManagementProtocol) {
+        _viewModel = StateObject(wrappedValue: SettingsViewModel(
+            authRepository: authRepository,
+            sessionManager: sessionManager
+        ))
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.xl) {
                 // Settings Section
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    SettingsCard {
-                        SettingsRow(icon: "person.circle", title: "Profile", destination: AnyView(ProfileView()))
-                        Divider().padding(.leading, 56)
-                        SettingsRow(icon: "globe", title: "Language", destination: AnyView(Text("Language")))
-                        Divider().padding(.leading, 56)
-                        SettingsRow(icon: "bell.circle", title: "Notification", destination: AnyView(Text("Notification")))
-                        Divider().padding(.leading, 56)
-                        SettingsRow(icon: "creditcard.circle", title: "Plan and Pricing", destination: AnyView(BecomeMemberView()))
-                    }
+                SettingsCard {
+                    SettingsRow(icon: "person.circle", title: "profile".localized, destination: AnyView(ProfileView()))
+                    Divider().padding(.leading, 56)
+                    SettingsRow(
+                        icon: "globe",
+                        title: "language".localized,
+                        value: languageManager.currentLanguage.nativeName,
+                        destination: AnyView(LanguageView())
+                    )
+                    Divider().padding(.leading, 56)
+                    SettingsRow(icon: "bell.circle", title: "notifications".localized, destination: AnyView(NotificationSettingsView()))
+                    Divider().padding(.leading, 56)
+                    SettingsRow(icon: "paintpalette", title: "theme_settings".localized, destination: AnyView(ThemeSwitcherView()))
+                    Divider().padding(.leading, 56)
+                    SettingsRow(icon: "creditcard.circle", title: "plan_and_pricing".localized, destination: AnyView(BecomeMemberView()))
                 }
 
                 // Info Section
                 VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text("Info")
-                        .appFont(.headline)
-                        .foregroundStyle(AppColor.textSecondary)
-                        .padding(.horizontal, Spacing.xl)
+                    SettingsSectionHeader(title: "info".localized)
 
                     SettingsCard {
-                        SettingsRow(icon: "info.circle.fill", title: "About Us", destination: AnyView(AboutUsView()))
+                        SettingsRow(icon: "info.circle.fill", title: "about_us".localized, destination: AnyView(AboutUsView()))
                         Divider().padding(.leading, 56)
-                        SettingsRow(icon: "book.circle.fill", title: "Our Story", destination: AnyView(Text("Our Story")))
+                        SettingsRow(icon: "book.circle.fill", title: "our_story".localized, destination: AnyView(ContentPageView.ourStory))
                         Divider().padding(.leading, 56)
-                        SettingsRow(icon: "doc.text.fill", title: "Term and Condition", destination: AnyView(Text("Terms and Conditions")))
+                        SettingsRow(icon: "doc.text.fill", title: "terms_and_conditions".localized, destination: AnyView(ContentPageView.termsAndConditions))
                     }
                 }
 
                 // Social Section
                 VStack(alignment: .leading, spacing: Spacing.m) {
-                    Text("Social")
-                        .appFont(.headline)
-                        .foregroundStyle(AppColor.textSecondary)
-                        .padding(.horizontal, Spacing.xl)
+                    SettingsSectionHeader(title: "social".localized)
 
-                    HStack(spacing: Spacing.xl) {
-                        SocialButton(icon: "logo.facebook")
-                        SocialButton(icon: "logo.instagram")
-                        SocialButton(icon: "logo.youtube")
-                        SocialButton(icon: "paperplane.circle.fill")
-                        SocialButton(icon: "logo.facebook")
+                    HStack(spacing: Spacing.l) {
+                        ForEach(SocialLink.allCases) { link in
+                            SocialButton(link: link)
+                        }
                     }
                     .padding(.horizontal, Spacing.xl)
                 }
 
                 // Sign Out Button
                 Button {
-                    Task {
-                        try? await env.authRepository.logout()
-                        env.sessionManager.clearSession()
-                    }
+                    viewModel.showSignOutConfirmation = true
                 } label: {
-                    Text("Sign out")
-                        .appFont(.body)
-                        .foregroundStyle(AppColor.textSecondary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, Spacing.l)
-                        .background(
-                            RoundedRectangle(cornerRadius: Radius.l, style: .continuous)
-                                .fill(Color(uiColor: .secondarySystemBackground))
-                        )
+                    Group {
+                        if viewModel.isSigningOut {
+                            ProgressView()
+                        } else {
+                            Text("sign_out".localized)
+                                .appFont(.body)
+                                .foregroundStyle(Color(theme.colors.error))
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, Spacing.l)
+                    .background(
+                        RoundedRectangle(cornerRadius: Radius.l, style: .continuous)
+                            .fill(Color(theme.colors.surface))
+                    )
                 }
+                .disabled(viewModel.isSigningOut)
                 .padding(.horizontal, Spacing.xl)
 
                 // Version
-                Text("Version: 1.0.0")
+                Text("version_format".localized(viewModel.appVersion))
                     .appFont(.subhead)
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textSecondary))
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.bottom, 100)
             }
             .padding(.top, Spacing.m)
         }
-        .background(Color(.systemGray6))
-        .navigationTitle("Setting")
+        .background(Color(theme.colors.background))
+        .navigationTitle("settings".localized)
         .navigationBarTitleDisplayMode(.large)
         .scanButtonVisible(true)
+        .alert("sign_out_confirm_title".localized, isPresented: $viewModel.showSignOutConfirmation) {
+            Button("cancel".localized, role: .cancel) {}
+            Button("sign_out".localized, role: .destructive) {
+                Task { await viewModel.signOut() }
+            }
+        } message: {
+            Text("sign_out_confirm_message".localized)
+        }
+    }
+}
+
+// MARK: - Settings Section Header
+
+struct SettingsSectionHeader: View {
+    @CurrentTheme var theme
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .appFont(.headline)
+            .foregroundStyle(Color(theme.colors.textSecondary))
+            .padding(.horizontal, Spacing.xl)
     }
 }
 
 // MARK: - Settings Card
 
 struct SettingsCard<Content: View>: View {
+    @CurrentTheme var theme
     let content: Content
 
     init(@ViewBuilder content: () -> Content) {
@@ -107,7 +140,7 @@ struct SettingsCard<Content: View>: View {
         VStack(spacing: 0) {
             content
         }
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(Color(theme.colors.surface))
         .cornerRadius(Radius.l)
         .padding(.horizontal, Spacing.xl)
     }
@@ -116,8 +149,10 @@ struct SettingsCard<Content: View>: View {
 // MARK: - Settings Row
 
 struct SettingsRow: View {
+    @CurrentTheme var theme
     let icon: String
     let title: String
+    var value: String? = nil
     let destination: AnyView
 
     var body: some View {
@@ -125,18 +160,24 @@ struct SettingsRow: View {
             HStack(spacing: Spacing.m) {
                 Image(systemName: icon)
                     .font(.system(size: 20))
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textPrimary))
                     .frame(width: 24)
 
                 Text(title)
                     .appFont(.subhead)
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textPrimary))
 
                 Spacer()
 
+                if let value {
+                    Text(value)
+                        .appFont(.subhead)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
+                }
+
                 Image(systemName: "chevron.right")
                     .font(.system(size: 12))
-                    .foregroundStyle(AppColor.textSecondary)
+                    .foregroundStyle(Color(theme.colors.textSecondary))
             }
             .padding(.horizontal, Spacing.l)
             .padding(.vertical, Spacing.l)
@@ -147,24 +188,26 @@ struct SettingsRow: View {
 // MARK: - Social Button
 
 struct SocialButton: View {
-    let icon: String
+    @CurrentTheme var theme
+    // Read here rather than in SettingsView: the action isn't Equatable, so reading it in the view
+    // that owns the NavigationLinks re-renders it on every navigation change and loops the push
+    @Environment(\.openURL) private var openURL
+    let link: SocialLink
 
     var body: some View {
         Button {
-            // Handle social media tap
+            if let url = link.url { openURL(url) }
         } label: {
             Circle()
-                .fill(Color.black)
+                .fill(Color(theme.colors.textPrimary))
                 .frame(width: 44, height: 44)
                 .overlay(
-                    Image(systemName: icon == "logo.facebook" ? "f.circle.fill" :
-                          icon == "logo.instagram" ? "camera.circle.fill" :
-                          icon == "logo.youtube" ? "play.circle.fill" :
-                          icon)
-                        .font(.system(size: 24))
-                        .foregroundColor(.white)
+                    Image(systemName: link.systemImage)
+                        .font(.system(size: 20))
+                        .foregroundStyle(Color(theme.colors.background))
                 )
         }
+        .accessibilityLabel(link.displayName)
     }
 }
 
@@ -172,6 +215,9 @@ struct SocialButton: View {
 
 #Preview {
     NavigationStack {
-        SettingsView()
+        SettingsView(
+            authRepository: AuthRepository(api: APIManager()),
+            sessionManager: SessionManager(tokenManager: APIManager())
+        )
     }
 }

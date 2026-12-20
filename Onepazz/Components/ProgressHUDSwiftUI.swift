@@ -2,6 +2,8 @@ import SwiftUI
 import Combine
 
 public struct ProgressHUD: View {
+    @CurrentTheme var theme
+
     let title: String
     let fraction: Double
     let showsPercent: Bool
@@ -17,12 +19,12 @@ public struct ProgressHUD: View {
             ProgressView(value: fraction)
                 .progressViewStyle(.linear)
             HStack {
-                Text(title).appFont(Typography.subhead).foregroundStyle(AppColor.textPrimary)
+                Text(title).appFont(Typography.subhead).foregroundStyle(Color(theme.colors.textPrimary))
                 Spacer()
                 if showsPercent {
                     Text("\(Int((fraction * 100).rounded()))%")
                         .appFont(Typography.subhead)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
                         .monospacedDigit()
                 }
             }

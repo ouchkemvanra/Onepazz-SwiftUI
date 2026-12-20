@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ProfileView: View {
+    @CurrentTheme var theme
+
     @State private var userName = "Por Sokunviseth"
 
     var body: some View {
@@ -16,25 +18,25 @@ struct ProfileView: View {
                 // Profile Avatar
                 VStack(spacing: Spacing.m) {
                     Circle()
-                        .fill(Color.gray.opacity(0.3))
+                        .fill(Color(theme.colors.surfaceVariant))
                         .frame(width: 120, height: 120)
                         .overlay(
                             Image(systemName: "person.fill")
                                 .font(.system(size: 50))
-                                .foregroundColor(.gray.opacity(0.5))
+                                .foregroundColor(Color(theme.colors.textTertiary))
                         )
 
                     HStack(spacing: Spacing.xs) {
                         Text(userName)
                             .appFont(.headline)
-                            .foregroundStyle(AppColor.textPrimary)
+                            .foregroundStyle(Color(theme.colors.textPrimary))
 
                         Button {
                             // Handle edit name
                         } label: {
                             Image(systemName: "pencil")
                                 .font(.system(size: 14))
-                                .foregroundColor(.gray)
+                                .foregroundColor(Color(theme.colors.textSecondary))
                         }
                     }
                 }
@@ -121,7 +123,7 @@ struct ProfileView: View {
                 VStack(alignment: .leading, spacing: Spacing.m) {
                     Text("subscription_history".localized)
                         .appFont(.headline)
-                        .foregroundStyle(AppColor.textPrimary)
+                        .foregroundStyle(Color(theme.colors.textPrimary))
 
                     HistoryCard(
                         price: "$29.99",
@@ -134,7 +136,7 @@ struct ProfileView: View {
                 .padding(.bottom, Spacing.xl)
             }
         }
-        .background(Color(.systemGray6))
+        .background(Color(theme.colors.background))
         .navigationTitle("profile".localized)
         .navigationBarTitleDisplayMode(.inline)
         .scanButtonVisible(false)
@@ -144,6 +146,8 @@ struct ProfileView: View {
 // MARK: - Info Card
 
 struct InfoCard<Content: View>: View {
+    @CurrentTheme var theme
+
     let title: String
     let content: Content
 
@@ -156,14 +160,14 @@ struct InfoCard<Content: View>: View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             Text(title)
                 .appFont(.headline)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
 
             VStack(spacing: 0) {
                 content
             }
         }
         .padding(Spacing.l)
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(Color(theme.colors.surface))
         .cornerRadius(Radius.l)
         .padding(.horizontal, Spacing.xl)
     }
@@ -172,6 +176,8 @@ struct InfoCard<Content: View>: View {
 // MARK: - Info Row
 
 struct InfoRow: View {
+    @CurrentTheme var theme
+
     let label: String
     let value: String
 
@@ -179,12 +185,12 @@ struct InfoRow: View {
         HStack {
             Text(label)
                 .appFont(.subhead)
-                .foregroundStyle(AppColor.textSecondary)
+                .foregroundStyle(Color(theme.colors.textSecondary))
                 .frame(width: 100, alignment: .leading)
 
             Text(value)
                 .appFont(.subhead)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
 
             Spacer()
         }
@@ -195,6 +201,8 @@ struct InfoRow: View {
 // MARK: - History Card
 
 struct HistoryCard: View {
+    @CurrentTheme var theme
+
     let price: String
     let type: String
     let time: String
@@ -204,22 +212,22 @@ struct HistoryCard: View {
         HStack {
             Text("\(price) (\(type))")
                 .appFont(.subhead)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
 
             Spacer()
 
             Text(time)
                 .appFont(.subhead)
-                .foregroundStyle(AppColor.textSecondary)
+                .foregroundStyle(Color(theme.colors.textSecondary))
 
             Spacer()
 
             Text(date)
                 .appFont(.subhead)
-                .foregroundStyle(AppColor.textSecondary)
+                .foregroundStyle(Color(theme.colors.textSecondary))
         }
         .padding(Spacing.l)
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(Color(theme.colors.surface))
         .cornerRadius(Radius.l)
     }
 }

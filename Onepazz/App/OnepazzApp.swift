@@ -15,6 +15,7 @@ struct OnepazzApp: App {
             .environmentObject(env)
             .themed(env.theme)
             .tint(Color(env.theme.colors.accent))
+            .preferredColorScheme(env.theme.currentTheme.isDark ? .dark : .light)
         }
     }
 }

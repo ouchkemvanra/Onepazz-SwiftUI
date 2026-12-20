@@ -9,9 +9,26 @@ final class RepositoryTests: XCTestCase {
         XCTAssertFalse(gyms!.isEmpty)
     }
 
-    func testAuthRepositoryReturnsUserInDebug() async {
+    func testAuthRepositoryCheckPhoneSucceedsInDebug() async {
         let repo = AuthRepository(api: APIManager())
-        let user = try? await repo.login(email: "t@onepazz.app", password: "1234")
-        XCTAssertNotNil(user)
+        let result = await repo.checkPhone(phone: "12345678", countryCode: "855")
+        guard case .success(let data) = result else {
+            return XCTFail("Expected success, got \(result)")
+        }
+        XCTAssertEqual(data.phone, "85512345678")
+    }
+
+    func testAuthRepositoryRequestOTPSucceedsInDebug() async throws {
+        let repo = AuthRepository(api: APIManager())
+        let response = try await repo.requestOTP(phone: "12345678", countryCode: "855")
+        XCTAssertTrue(response.success)
+    }
+
+    func testAuthRepositoryVerifyOTPReturnsUserInDebug() async throws {
+        let repo = AuthRepository(api: APIManager())
+        let response = try await repo.verifyOTP(phone: "12345678", countryCode: "855", otp: "123456")
+        XCTAssertEqual(response.user.phone, "12345678")
+        XCTAssertFalse(response.accessToken.isEmpty)
+        XCTAssertFalse(response.refreshToken.isEmpty)
     }
 }

@@ -283,12 +283,12 @@ public enum ThemePresets {
         )
     )
 
-    /// Example: Ocean theme
+    /// Built-in Ocean theme
     public static let ocean = ThemeConfiguration(
         id: "ocean",
         name: "ocean",
         displayName: "Ocean",
-        isCustom: true,
+        isCustom: false,
         colors: ColorPalette(
             primary: CodableColor(red: 0.0, green: 0.4, blue: 0.6),
             primaryVariant: CodableColor(red: 0.0, green: 0.3, blue: 0.5),

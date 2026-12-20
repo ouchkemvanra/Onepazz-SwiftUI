@@ -42,6 +42,13 @@ final class AppEnvironment: ObservableObject {
         // Load onboarding state from UserDefaults
         self.hasCompletedOnboarding = UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
 
+        // Forward ThemeManager changes so the app root re-applies color scheme and tint
+        theme.objectWillChange
+            .sink { [weak self] _ in
+                self?.objectWillChange.send()
+            }
+            .store(in: &cancellables)
+
         // Forward SessionManager changes to AppEnvironment
         defaultSessionManager.objectWillChange
             .sink { [weak self] _ in

@@ -10,16 +10,17 @@ import SwiftUI
 /// Modern gym card component with frosted glass effect
 /// Follows Single Responsibility Principle - displays gym card only
 struct GymCardV2: View {
+    @CurrentTheme var theme
     var body: some View {
         ZStack(alignment: .bottom) {
             // Main gym image with overlay
             Rectangle()
-                .fill(Color.gray.opacity(0.3))
+                .fill(Color(theme.colors.surfaceVariant))
                 .frame(width: 320, height: 180)
                 .overlay(
                     Image(systemName: "photo")
                         .font(.system(size: 50))
-                        .foregroundColor(.gray.opacity(0.5))
+                        .foregroundColor(Color(theme.colors.textTertiary))
                 )
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
 
@@ -36,7 +37,7 @@ struct GymCardV2: View {
                             .overlay(
                                 Image(systemName: "arrow.right")
                                     .font(.system(size: 8, weight: .bold))
-                                    .foregroundColor(.red)
+                                    .foregroundColor(Color(theme.colors.error))
                             )
                     }
                     .foregroundStyle(.white)
@@ -44,7 +45,7 @@ struct GymCardV2: View {
                     .padding(.vertical, 6)
                     .background(
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .fill(Color.red.opacity(0.9))
+                            .fill(Color(theme.colors.error).opacity(0.9))
                     )
                     .padding([.top, .trailing], Spacing.l)
                 }
@@ -57,12 +58,12 @@ struct GymCardV2: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Alpha Plus Fitness")
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Color(theme.colors.textPrimary))
                             .lineLimit(1)
 
                         Text("6:00 AM - 10:00 PM")
                             .font(.system(size: 10))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color(theme.colors.textSecondary))
                             .lineLimit(1)
                     }
 
@@ -76,12 +77,12 @@ struct GymCardV2: View {
                             .font(.system(size: 10, weight: .medium))
                             .lineLimit(1)
                     }
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color(theme.colors.onPrimary))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
                     .background(
                         Capsule()
-                            .fill(Color.black)
+                            .fill(Color(theme.colors.primary))
                     )
                 }
             }

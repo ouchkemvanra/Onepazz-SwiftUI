@@ -14,7 +14,6 @@ struct RequestBuilder {
             break
         case .requestJSONEncodable(let payload):
             if let payload {
-                let wrapped = BaseBody(payload)
                 request.httpBody = try JSONEncoder().encode(payload)
                 merged["Content-Type"] = merged["Content-Type"] ?? "application/json"
             }
@@ -32,9 +31,27 @@ struct RequestBuilder {
                 merged["Content-Type"] = merged["Content-Type"] ?? "application/json"
             }
         case .uploadMultipart(parts: let parts):
-            break
+            let boundary = "Boundary-\(UUID().uuidString)"
+            request.httpBody = multipartBody(parts: parts, boundary: boundary)
+            merged["Content-Type"] = "multipart/form-data; boundary=\(boundary)"
         }
         for (k,v) in merged { request.setValue(v, forHTTPHeaderField: k) }
         return request
+    }
+
+    private static func multipartBody(parts: [MultipartPart], boundary: String) -> Data {
+        var body = Data()
+        for part in parts {
+            var disposition = "Content-Disposition: form-data; name=\"\(part.name)\""
+            if let filename = part.filename { disposition += "; filename=\"\(filename)\"" }
+            body.append(Data("--\(boundary)\r\n".utf8))
+            body.append(Data("\(disposition)\r\n".utf8))
+            if let mimeType = part.mimeType { body.append(Data("Content-Type: \(mimeType)\r\n".utf8)) }
+            body.append(Data("\r\n".utf8))
+            body.append(part.data)
+            body.append(Data("\r\n".utf8))
+        }
+        body.append(Data("--\(boundary)--\r\n".utf8))
+        return body
     }
 }

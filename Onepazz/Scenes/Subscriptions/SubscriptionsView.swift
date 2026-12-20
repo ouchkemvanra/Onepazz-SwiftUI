@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct SubscriptionsView: View {
+    @CurrentTheme var theme
+
     @EnvironmentObject var env: AppEnvironment
     @State private var state: ViewState<[Subscription]> = .idle
 
@@ -26,7 +28,7 @@ struct SubscriptionsView: View {
                         Image(systemName: "checkmark.seal")
                         VStack(alignment: .leading) {
                             Text(sub.name).appFont(.headline)
-                            Text(sub.id).appFont(.footnote).foregroundStyle(AppColor.textSecondary)
+                            Text(sub.id).appFont(.footnote).foregroundStyle(Color(theme.colors.textSecondary))
                         }
                     }
                     .padding(.vertical, Spacing.s)

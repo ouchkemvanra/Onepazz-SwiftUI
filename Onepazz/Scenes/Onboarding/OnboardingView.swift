@@ -14,6 +14,8 @@ struct OnboardingPage {
 }
 
 struct OnboardingView: View {
+    @CurrentTheme var theme
+
     @EnvironmentObject var env: AppEnvironment
     @State private var currentPage = 0
 
@@ -44,11 +46,11 @@ struct OnboardingView: View {
         VStack(spacing: 0) {
             // Image area
             ZStack {
-                Color(red: 0.92, green: 0.92, blue: 0.92)
+                Color(theme.colors.surfaceVariant)
 
                 Image(systemName: pages[currentPage].imageName)
                     .font(.system(size: 100, weight: .light))
-                    .foregroundColor(.gray.opacity(0.5))
+                    .foregroundColor(Color(theme.colors.textTertiary))
                     .id(currentPage)
                     .transition(.opacity)
             }
@@ -59,7 +61,7 @@ struct OnboardingView: View {
             VStack(spacing: 16) {
                 Text(pages[currentPage].title)
                     .font(.system(size: 24, weight: .bold))
-                    .foregroundColor(.black)
+                    .foregroundColor(Color(theme.colors.textPrimary))
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
                     .id("title-\(currentPage)")
@@ -67,7 +69,7 @@ struct OnboardingView: View {
 
                 Text(pages[currentPage].description)
                     .font(.system(size: 16, weight: .regular))
-                    .foregroundColor(.black.opacity(0.6))
+                    .foregroundColor(Color(theme.colors.textSecondary))
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
                     .id("description-\(currentPage)")
@@ -84,12 +86,12 @@ struct OnboardingView: View {
                     env.hasCompletedOnboarding = true
                 } label: {
                     Circle()
-                        .stroke(Color.black.opacity(0.2), lineWidth: 2)
+                        .stroke(Color(theme.colors.divider), lineWidth: 2)
                         .frame(width: 56, height: 56)
                         .overlay(
                             Image(systemName: "xmark")
                                 .font(.system(size: 20, weight: .medium))
-                                .foregroundColor(.black.opacity(0.6))
+                                .foregroundColor(Color(theme.colors.textSecondary))
                         )
                 }
                 .opacity(currentPage == pages.count - 1 ? 0 : 1)
@@ -100,7 +102,7 @@ struct OnboardingView: View {
                 HStack(spacing: 8) {
                     ForEach(0..<pages.count, id: \.self) { index in
                         Circle()
-                            .fill(index == currentPage ? Color.black : Color.gray.opacity(0.3))
+                            .fill(index == currentPage ? Color(theme.colors.textPrimary) : Color(theme.colors.surfaceVariant))
                             .frame(width: 10, height: 10)
                     }
                 }
@@ -118,7 +120,7 @@ struct OnboardingView: View {
                     }
                 } label: {
                     Circle()
-                        .fill(Color(red: 0.2, green: 0.6, blue: 0.86))
+                        .fill(Color(theme.colors.accent))
                         .frame(width: 56, height: 56)
                         .overlay(
                             Image(systemName: currentPage == pages.count - 1 ? "checkmark" : "arrow.right")
@@ -130,7 +132,7 @@ struct OnboardingView: View {
             .padding(.horizontal, 32)
             .padding(.bottom, 40)
         }
-        .background(Color.white)
+        .background(Color(theme.colors.background))
     }
 }
 

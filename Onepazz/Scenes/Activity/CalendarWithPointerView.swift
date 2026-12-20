@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct CalendarWithPointerView: View {
+    @CurrentTheme var theme
+
     @Binding var currentMonth: Date
     @Binding var selectedDate: Date
 
@@ -17,7 +19,7 @@ struct CalendarWithPointerView: View {
                 // Month Header
                 Text(monthYearString(from: currentMonth))
                     .font(.system(size: 28, weight: .bold))
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textPrimary))
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 // Days of Week (Dynamic based on current week)
@@ -25,7 +27,7 @@ struct CalendarWithPointerView: View {
                     ForEach(getCurrentWeek(), id: \.self) { date in
                         Text(getDayOfWeekLabel(for: date))
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(Calendar.current.isDate(date, inSameDayAs: selectedDate) ? AppColor.textPrimary : AppColor.textSecondary)
+                            .foregroundStyle(Calendar.current.isDate(date, inSameDayAs: selectedDate) ? Color(theme.colors.textPrimary) : Color(theme.colors.textSecondary))
                             .frame(maxWidth: .infinity)
                     }
                 }
@@ -42,30 +44,30 @@ struct CalendarWithPointerView: View {
                 VStack(spacing: 0) {
                     // Triangle pointer
                     Triangle()
-                        .fill(Color.cyan.opacity(0.2))
+                        .fill(Color(theme.colors.cardHighlight))
                         .frame(width: 30, height: 15)
 
                     // Card content
                     VStack(alignment: .leading, spacing: 0) {
                         Text("Today is")
                             .font(.system(size: 28, weight: .semibold))
-                            .foregroundStyle(AppColor.textPrimary)
+                            .foregroundStyle(Color(theme.colors.textPrimary))
                         Text("Chest Day")
                             .font(.system(size: 28, weight: .semibold))
-                            .foregroundStyle(AppColor.textPrimary)
+                            .foregroundStyle(Color(theme.colors.textPrimary))
                     }
                     .padding(Spacing.l)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(
                         RoundedRectangle(cornerRadius: Radius.l, style: .continuous)
-                            .fill(Color.cyan.opacity(0.2))
+                            .fill(Color(theme.colors.cardHighlight))
                     )
                 }
             }
             .padding(Spacing.xl)
-            .background(Color(.systemGray5))
+            .background(Color(theme.colors.surfaceVariant))
         }
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(Color(theme.colors.surface))
         .cornerRadius(Radius.l)
         .padding(.horizontal, Spacing.xl)
     }
@@ -113,6 +115,8 @@ struct CalendarWithPointerView: View {
 }
 
 struct DayPointerCell: View {
+    @CurrentTheme var theme
+
     let date: Date
     @Binding var selectedDate: Date
 
@@ -130,11 +134,11 @@ struct DayPointerCell: View {
         } label: {
             Text("\(Calendar.current.component(.day, from: date))")
                 .font(.system(size: 18, weight: isSelected ? .bold : .regular))
-                .foregroundStyle(isSelected ? .black : Color.gray)
+                .foregroundStyle(isSelected ? Color(theme.colors.textPrimary) : Color(theme.colors.textSecondary))
                 .frame(width: 44, height: 44)
                 .background(
                     Circle()
-                        .fill(isSelected ? Color.cyan.opacity(0.3) : Color.clear)
+                        .fill(isSelected ? Color(theme.colors.cardHighlight) : Color.clear)
                 )
         }
     }

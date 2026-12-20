@@ -29,10 +29,6 @@ targets:
           - "**/*.md"
           - "**/*.plist" # plist handled explicitly
     resources:
-      - path: Onepazz/Resources
-        optional: true
-      - path: Onepazz/Assets.xcassets
-        optional: true
       - path: Onepazz/**/Localizable.strings
         optional: true
       - path: Onepazz/**/Info.plist
@@ -54,9 +50,5 @@ targets:
     platform: iOS
     sources:
       - path: OnepazzTests
-    settings:
-      base:
-        TEST_HOST: ""
-        BUNDLE_LOADER: ""
     dependencies:
       - target: Onepazz

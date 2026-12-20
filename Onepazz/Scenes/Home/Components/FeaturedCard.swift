@@ -11,6 +11,7 @@ import SwiftUI
 /// Follows Single Responsibility Principle - displays a single featured card
 /// Follows Open/Closed Principle - extensible through parameters
 struct FeaturedCard: View {
+    @CurrentTheme var theme
     let title: String
     let imageName: String
     var badgeCount: Int? = nil
@@ -23,12 +24,12 @@ struct FeaturedCard: View {
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             Rectangle()
-                .fill(Color.gray.opacity(0.3))
+                .fill(Color(theme.colors.surfaceVariant))
                 .frame(width: width, height: height)
                 .overlay(
                     Image(systemName: "photo")
                         .font(.system(size: 40))
-                        .foregroundColor(.gray.opacity(0.5))
+                        .foregroundColor(Color(theme.colors.textTertiary))
                 )
                 .clipShape(RoundedRectangle(cornerRadius: Radius.l, style: .continuous))
 

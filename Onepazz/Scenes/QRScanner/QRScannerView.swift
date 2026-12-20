@@ -9,6 +9,8 @@ import SwiftUI
 import AVFoundation
 
 struct QRScannerView: View {
+    @CurrentTheme var theme
+
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = QRScannerViewModel()
     @State private var showAccessGranted = false
@@ -75,7 +77,7 @@ struct QRScannerView: View {
 
                 // Corner brackets - centered on screen
                 CornerBrackets()
-                    .stroke(Color(red: 0.2, green: 0.6, blue: 0.86), lineWidth: 5)
+                    .stroke(Color(theme.colors.accent), lineWidth: 5)
                     .frame(width: 260, height: 260)
             }
 
@@ -113,7 +115,7 @@ struct QRScannerView: View {
                     VStack(spacing: 12) {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .font(.system(size: 32))
-                            .foregroundColor(.red)
+                            .foregroundColor(Color(theme.colors.error))
 
                         Text("failed".localized)
                             .font(.system(size: 17, weight: .semibold))
@@ -136,7 +138,7 @@ struct QRScannerView: View {
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 24)
                                 .padding(.vertical, 10)
-                                .background(Color.red)
+                                .background(Color(theme.colors.error))
                                 .cornerRadius(8)
                         }
                         .padding(.top, 4)

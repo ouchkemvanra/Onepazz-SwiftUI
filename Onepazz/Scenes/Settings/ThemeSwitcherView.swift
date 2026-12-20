@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ThemeSwitcherView: View {
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -22,12 +22,15 @@ struct ThemeSwitcherView: View {
                             theme.setTheme(id: availableTheme.id)
                         }
                     )
+                    .listRowBackground(Color(theme.colors.surface))
                 }
             } header: {
                 Text("available_themes".localized)
                     .font(.themed(theme.typography.subhead))
             }
 
+            // Demo tool for trying custom palettes; not shipped in release builds
+            #if DEBUG
             Section {
                 Button(action: {
                     // Demo: Create a custom theme
@@ -84,15 +87,19 @@ struct ThemeSwitcherView: View {
                 Text("custom_themes".localized)
                     .font(.themed(theme.typography.subhead))
             }
+            #endif
         }
+        .scrollContentBackground(.hidden)
+        .background(Color(theme.colors.background))
         .navigationTitle("theme_settings".localized)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
+        .scanButtonVisible(false)
     }
 }
 
 struct ThemeRow: View {
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
     let themeConfig: ThemeConfiguration
     let isSelected: Bool
     let onSelect: () -> Void

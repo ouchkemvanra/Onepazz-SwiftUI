@@ -1,6 +1,8 @@
 import SwiftUI
 
 public struct ErrorStateView: View {
+    @CurrentTheme var theme
+
     let title: String
     let message: String
     let retryTitle: String
@@ -17,11 +19,11 @@ public struct ErrorStateView: View {
         VStack(spacing: Spacing.m) {
             Image(systemName: "xmark.octagon")
                 .font(.system(size: 40, weight: .regular))
-                .foregroundStyle(AppColor.error)
+                .foregroundStyle(Color(theme.colors.error))
             Text(title).appFont(Typography.title2)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
             Text(message).appFont(Typography.subhead)
-                .foregroundStyle(AppColor.textSecondary)
+                .foregroundStyle(Color(theme.colors.textSecondary))
                 .multilineTextAlignment(.center)
             Button(retryTitle, action: onRetry)
                 .buttonStyle(PrimaryButtonStyle())

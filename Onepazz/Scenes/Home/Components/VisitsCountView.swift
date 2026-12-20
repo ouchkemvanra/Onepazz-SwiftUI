@@ -10,6 +10,7 @@ import SwiftUI
 /// Visits count display component
 /// Follows Single Responsibility Principle - displays monthly visit count only
 struct VisitsCountView: View {
+    @CurrentTheme var theme
     let count: Int
     let month: String
 
@@ -17,11 +18,11 @@ struct VisitsCountView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("\(count)")
                 .font(.system(size: 48, weight: .bold))
-                .foregroundStyle(Color(red: 0.4, green: 0.5, blue: 0.2))
+                .foregroundStyle(Color(theme.colors.success))
 
             Text("Visits in \(month)")
                 .appFont(.subhead)
-                .foregroundStyle(AppColor.textSecondary)
+                .foregroundStyle(Color(theme.colors.textSecondary))
         }
     }
 }

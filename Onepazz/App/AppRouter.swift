@@ -21,7 +21,11 @@ struct ScanButtonVisibilityModifier: ViewModifier {
         content
             .onAppear {
                 DispatchQueue.main.asyncAfter(deadline: .now() + (isVisible ? 0.5 : 0)) {
-                    scanButtonVisibility.isVisible = isVisible
+                    // Only publish real changes: re-publishing the same value re-renders the router,
+                    // which re-runs this onAppear and loops forever
+                    if scanButtonVisibility.isVisible != isVisible {
+                        scanButtonVisibility.isVisible = isVisible
+                    }
                 }
             }
     }
@@ -34,8 +38,9 @@ extension View {
 }
 
 struct AppRouter: View {
-    @StateObject private var env = AppEnvironment()
+    @EnvironmentObject private var env: AppEnvironment
     @StateObject private var scanButtonVisibility = ScanButtonVisibility()
+    @ObservedObject private var languageManager = LanguageManager.shared
     @State private var showQRScanner = false
     @State private var showOnboarding = false
     @State private var selectedTab = 0
@@ -71,7 +76,10 @@ struct AppRouter: View {
                             }
                         case 3:
                             NavigationStack {
-                                SettingsView()
+                                SettingsView(
+                                    authRepository: env.authRepository,
+                                    sessionManager: env.sessionManager
+                                )
                             }
                         default:
                             NavigationStack {
@@ -86,16 +94,15 @@ struct AppRouter: View {
                 .sheet(isPresented: $showQRScanner) {
                     QRScannerView()
                 }
-                .onAppear {
-                    selectedTab = 0
-                }
             } else {
                 NavigationStack {
                     LoginView()
                 }
             }
         }
-        .environmentObject(env)
+        // Rebuild the screens when the language changes so every string is looked up again;
+        // router state (selected tab, session) lives above this and is kept
+        .id(languageManager.currentLanguage)
         .onChange(of: env.isAuthenticated) { isAuthenticated in
             if isAuthenticated {
                 selectedTab = 0
@@ -105,5 +112,8 @@ struct AppRouter: View {
 }
 
 #Preview {
-    AppRouter()
+    let env = AppEnvironment()
+    return AppRouter()
+        .environmentObject(env)
+        .themed(env.theme)
 }

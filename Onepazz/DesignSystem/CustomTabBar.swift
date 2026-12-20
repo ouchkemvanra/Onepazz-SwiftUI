@@ -19,7 +19,7 @@ struct TabBarItem: Identifiable {
 // MARK: - Custom Floating Tab Bar
 
 struct CustomTabBar: View {
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
     @Binding var selectedTab: Int
     let onScanTapped: () -> Void
 
@@ -57,12 +57,12 @@ struct CustomTabBar: View {
             // Separate scan button - circular with black background
             Button(action: onScanTapped) {
                 Circle()
-                    .fill(Color.black)
+                    .fill(Color(theme.colors.primary))
                     .frame(width: 56, height: 56)
                     .overlay(
                         Image(systemName: tabs[4].icon)
                             .font(.system(size: 24, weight: .semibold))
-                            .foregroundColor(.white)
+                            .foregroundColor(Color(theme.colors.onPrimary))
                     )
                     .shadow(color: .black.opacity(0.15), radius: 15, x: 0, y: 8)
             }
@@ -76,7 +76,7 @@ struct CustomTabBar: View {
 // MARK: - Tab Pill Button
 
 struct TabPillButton: View {
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
     let tab: TabBarItem
     let isSelected: Bool
     let isConnected: Bool
@@ -87,7 +87,7 @@ struct TabPillButton: View {
             // Icon only
             Image(systemName: tab.icon)
                 .font(.system(size: 22, weight: isSelected ? .semibold : .medium))
-                .foregroundColor(isSelected ? .primary : .secondary.opacity(0.6))
+                .foregroundColor(isSelected ? Color(theme.colors.textPrimary) : Color(theme.colors.textSecondary))
                 .frame(width: 64, height: 56)
                 .contentShape(Rectangle())
         }
@@ -108,7 +108,7 @@ struct PillButtonStyle: ButtonStyle {
 // MARK: - Tab Bar Container
 
 struct TabBarContainer<Content: View>: View {
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
     @Binding var selectedTab: Int
     @Binding var isTabBarVisible: Bool
     let onScanTapped: () -> Void

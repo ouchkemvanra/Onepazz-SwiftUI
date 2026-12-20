@@ -107,3 +107,53 @@
 "join_us" = "加入我们";
 "discount_50" = "5折优惠";
 "for_week_only" = "仅限本周";
+// Tab Bar
+"settings" = "设置";
+
+// Theme Settings
+"theme_settings" = "主题设置";
+
+// Settings
+"language" = "语言";
+"language_footer" = "应用会立即切换语言。您的选择会保存在此设备上。";
+"notifications" = "通知";
+"checkin_reminders" = "签到提醒";
+"checkin_reminders_description" = "在您常去锻炼的日子提醒您。";
+"membership_updates" = "会员动态";
+"membership_updates_description" = "续费、到期日期和付款收据。";
+"promotions" = "优惠活动";
+"promotions_description" = "来自合作健身房和俱乐部的优惠与资讯。";
+"notifications_footer" = "这些偏好设置保存在此设备上。";
+"plan_and_pricing" = "套餐与价格";
+"info" = "信息";
+"our_story" = "我们的故事";
+"terms_and_conditions" = "条款与条件";
+"social" = "社交媒体";
+"sign_out" = "退出登录";
+"sign_out_confirm_title" = "确定退出登录？";
+"sign_out_confirm_message" = "再次登录时需要重新验证您的手机号码。";
+"cancel" = "取消";
+"version_format" = "版本 %@";
+"placeholder_notice" = "占位文本。发布前请替换为最终内容。";
+
+// Our Story (placeholder copy)
+"our_story_beginning_title" = "我们的起点";
+"our_story_beginning_body" = "Onepazz 源于一个简单的想法：保持运动不应取决于离家最近的是哪家健身房。[占位：请补充创立故事。]";
+"our_story_mission_title" = "我们的使命";
+"our_story_mission_body" = "我们将健身房、游泳池和运动俱乐部整合到一个会员资格中，让您随时随地都能锻炼。[占位：请补充使命宣言。]";
+"our_story_today_title" = "我们的现在";
+"our_story_today_body" = "如今 Onepazz 已与金边各地的健身房和运动俱乐部合作，并在不断扩展。[占位：请补充最新数据和里程碑。]";
+
+// Terms and Conditions (placeholder copy)
+"terms_acceptance_title" = "1. 接受条款";
+"terms_acceptance_body" = "[占位] 创建账户或使用 Onepazz 即表示您同意这些条款。请将本节替换为最终法律文本。";
+"terms_membership_title" = "2. 会员资格";
+"terms_membership_body" = "[占位] 在此说明会员套餐、资格、续费和取消。";
+"terms_checkin_title" = "3. 签到与合作方规则";
+"terms_checkin_body" = "[占位] 在此说明二维码签到、到访次数限制和合作健身房规则。";
+"terms_payments_title" = "4. 付款与退款";
+"terms_payments_body" = "[占位] 在此说明计费方式、支持的付款方式和退款政策。";
+"terms_privacy_title" = "5. 隐私";
+"terms_privacy_body" = "[占位] 概述个人数据的收集和使用方式，并链接到隐私政策。";
+"terms_contact_title" = "6. 联系方式";
+"terms_contact_body" = "[占位] 添加客服电话、电子邮件和 Telegram，以便咨询这些条款。";

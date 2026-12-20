@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct PartnerDetailPage: View {
+    @CurrentTheme var theme
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.l) {
@@ -25,7 +27,7 @@ struct PartnerDetailPage: View {
                         .appFont(.title2)
                     Text("Boeng Keng Kang")
                         .appFont(.subhead)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
                 }
                 .padding(.horizontal, Spacing.l)
                 
@@ -34,7 +36,7 @@ struct PartnerDetailPage: View {
                     Text("About").appFont(.title3)
                     Text("Established in 2015, FitLife Community Gym has become a cornerstone of health and wellness in our neighborhood. Our mission is to empower individuals of all ages and fitness levels to lead healthier, more active lives.")
                         .appFont(.body)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
                 }
                 .padding(.horizontal, Spacing.l)
                 
@@ -54,13 +56,13 @@ struct PartnerDetailPage: View {
                 HStack {
                     Label("#12 street 310 Boeng Keng Kong, Phnom Penh", systemImage: "mappin.and.ellipse")
                         .appFont(.footnote)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
                     Spacer()
                     Button("Get Direction") { /* Open Maps */ }
                         .buttonStyle(PrimaryButtonStyle())
                 }
                 .padding()
-                .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: Radius.l))
+                .background(Color(theme.colors.background), in: RoundedRectangle(cornerRadius: Radius.l))
                 .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 4)
                 .padding(.horizontal, Spacing.l)
                 
@@ -85,7 +87,7 @@ struct PartnerDetailPage: View {
                         .appFont(.headline)
                     Text("On public holidays such as Khmer New Year and Pchum Ben, this place might be closed. Please check before you go.")
                         .appFont(.footnote)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
                 }
                 .padding(.horizontal, Spacing.l)
                 
@@ -111,7 +113,7 @@ struct PartnerDetailPage: View {
                             }
                             Text("I don’t have to buy more subscriptions to go to gym, swimming and tennis.")
                                 .appFont(.footnote)
-                                .foregroundStyle(AppColor.textSecondary)
+                                .foregroundStyle(Color(theme.colors.textSecondary))
                         }
                     }
                 }
@@ -119,7 +121,7 @@ struct PartnerDetailPage: View {
             }
             .padding(.bottom, 60) // extra space at bottom
         }
-        .background(AppColor.background)
+        .background(Color(theme.colors.background))
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -128,13 +130,15 @@ struct PartnerDetailPage: View {
 // MARK: - Reusable Views
 
 struct FacilityItem: View {
+    @CurrentTheme var theme
+
     let icon: String
     let name: String
     var body: some View {
         VStack {
             Image(systemName: icon)
                 .font(.system(size: 20))
-                .foregroundColor(AppColor.accent)
+                .foregroundColor(Color(theme.colors.accent))
             Text(name)
                 .appFont(.footnote)
         }

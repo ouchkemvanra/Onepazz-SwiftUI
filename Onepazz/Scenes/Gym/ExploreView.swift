@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ExploreView: View {
+    @CurrentTheme var theme
+
     @State private var searchText = ""
     @State private var selectedCategory: ExploreCategory = .all
 
@@ -36,7 +38,7 @@ struct ExploreView: View {
             .padding(.top, Spacing.m)
             .padding(.bottom, 100)
         }
-        .background(Color(.systemBackground))
+        .background(Color(theme.colors.background))
         .navigationTitle("explore".localized)
         .navigationBarTitleDisplayMode(.large)
         .scanButtonVisible(true)
@@ -59,18 +61,20 @@ struct ExploreView: View {
 // MARK: - Search Bar
 
 struct SearchBar: View {
+    @CurrentTheme var theme
+
     @Binding var text: String
 
     var body: some View {
         HStack {
             Image(systemName: "magnifyingglass")
-                .foregroundColor(.gray)
+                .foregroundColor(Color(theme.colors.textSecondary))
 
             TextField("search".localized, text: $text)
                 .appFont(.body)
         }
         .padding(Spacing.m)
-        .background(Color(uiColor: .tertiarySystemBackground))
+        .background(Color(theme.colors.surfaceVariant))
         .cornerRadius(Radius.m)
     }
 }
@@ -104,6 +108,8 @@ struct CategoryFilterView: View {
 }
 
 struct CategoryChip: View {
+    @CurrentTheme var theme
+
     let title: String
     let isSelected: Bool
     let action: () -> Void
@@ -112,12 +118,12 @@ struct CategoryChip: View {
         Button(action: action) {
             Text(title)
                 .appFont(.subhead)
-                .foregroundStyle(isSelected ? .white : AppColor.textSecondary)
+                .foregroundStyle(isSelected ? Color(theme.colors.onPrimary) : Color(theme.colors.textSecondary))
                 .padding(.horizontal, Spacing.l)
                 .padding(.vertical, Spacing.s)
                 .background(
                     RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .fill(isSelected ? Color.black : Color(.systemGray6))
+                        .fill(isSelected ? Color(theme.colors.primary) : Color(theme.colors.surface))
                 )
         }
     }
@@ -126,13 +132,15 @@ struct CategoryChip: View {
 // MARK: - Explore Gym Card
 
 struct ExploreGymCard: View {
+    @CurrentTheme var theme
+
     let gym: ExploreGym
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             // Gym Banner Image
             Rectangle()
-                .fill(Color.red.opacity(0.8))
+                .fill(Color(theme.colors.error).opacity(0.8))
                 .frame(height: 180)
                 .overlay(
                     VStack {
@@ -179,16 +187,16 @@ struct ExploreGymCard: View {
                                     Text("discount_50".localized)
                                         .font(.system(size: 10, weight: .bold))
                                 }
-                                .foregroundColor(.red)
+                                .foregroundColor(Color(theme.colors.error))
 
                                 Text("for_week_only".localized)
                                     .font(.system(size: 8))
-                                    .foregroundColor(.gray)
+                                    .foregroundColor(Color(theme.colors.textSecondary))
                             }
                             .padding(Spacing.s)
                             .background(
                                 RoundedRectangle(cornerRadius: 4)
-                                    .fill(.white)
+                                    .fill(Color(theme.colors.surface))
                             )
                             .padding(Spacing.l)
                         }
@@ -199,22 +207,22 @@ struct ExploreGymCard: View {
             // Gym Info
             HStack(spacing: Spacing.m) {
                 Circle()
-                    .fill(Color.gray.opacity(0.3))
+                    .fill(Color(theme.colors.surfaceVariant))
                     .frame(width: 48, height: 48)
                     .overlay(
                         Image(systemName: "dumbbell.fill")
                             .font(.system(size: 20))
-                            .foregroundColor(.gray.opacity(0.5))
+                            .foregroundColor(Color(theme.colors.textTertiary))
                     )
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(gym.name)
                         .appFont(.body)
-                        .foregroundStyle(AppColor.textPrimary)
+                        .foregroundStyle(Color(theme.colors.textPrimary))
 
                     Text("\(gym.hours) | \(gym.distance)")
                         .appFont(.caption)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
                 }
 
                 Spacer()

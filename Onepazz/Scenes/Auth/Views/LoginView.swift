@@ -12,6 +12,7 @@ import SwiftUI
 /// Follows Single Responsibility Principle - only handles UI rendering
 /// Follows Dependency Inversion Principle - depends on LoginViewModel
 struct LoginView: View {
+    @CurrentTheme var theme
     @EnvironmentObject var env: AppEnvironment
     @StateObject private var viewModel: LoginViewModel
     @FocusState private var focused: Bool
@@ -22,7 +23,7 @@ struct LoginView: View {
 
     var body: some View {
         ZStack {
-            Color(.systemGray6).ignoresSafeArea()
+            Color(theme.colors.background).ignoresSafeArea()
 
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xl) {
@@ -32,7 +33,7 @@ struct LoginView: View {
                         Text("sign_in".localized).appFont(.title2)
                         Text("login_subtitle".localized)
                             .appFont(.subhead)
-                            .foregroundStyle(AppColor.textSecondary)
+                            .foregroundStyle(Color(theme.colors.textSecondary))
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
@@ -57,7 +58,7 @@ struct LoginView: View {
                             // Actual content
                             if viewModel.isLoading {
                                 ProgressView()
-                                    .tint(.white)
+                                    .tint(Color(theme.colors.onPrimary))
                             } else {
                                 Text("continue".localized)
                             }
@@ -87,6 +88,7 @@ struct LoginView: View {
 /// Reusable phone input field component
 /// Follows Single Responsibility Principle - only handles phone input UI
 private struct PhoneField: View {
+    @CurrentTheme var theme
     @Binding var countryCode: String
     @Binding var phoneDigits: String
     let placeholder: String
@@ -97,11 +99,11 @@ private struct PhoneField: View {
         HStack(spacing: Spacing.m) {
             Text(countryCode)
                 .appFont(.body)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
 
             Divider()
                 .frame(height: 22)
-                .background(Color.gray.opacity(0.3))
+                .background(Color(theme.colors.surfaceVariant))
 
             TextField(placeholder, text: $displayText)
                 .keyboardType(.numberPad)
@@ -114,8 +116,9 @@ private struct PhoneField: View {
                     // Update the binding with raw digits
                     phoneDigits = digits
 
-                    // Update display with formatted version
-                    let formatted = digits.formattedAsKhPhone()
+                    // Update display with formatted version, reading back the binding
+                    // so the display shows the digits the view model kept
+                    let formatted = phoneDigits.formattedAsKhPhone()
                     if formatted != displayText {
                         displayText = formatted
                     }
@@ -137,11 +140,11 @@ private struct PhoneField: View {
         .frame(minHeight: 56)
         .background(
             RoundedRectangle(cornerRadius: Radius.l, style: .continuous)
-                .fill(Color(.secondarySystemBackground))
+                .fill(Color(theme.colors.surface))
         )
         .overlay(
             RoundedRectangle(cornerRadius: Radius.l, style: .continuous)
-                .strokeBorder(Color.black.opacity(0.06))
+                .strokeBorder(Color(theme.colors.border))
         )
         .shadow(color: .black.opacity(0.04), radius: 8, x: 0, y: 4)
     }

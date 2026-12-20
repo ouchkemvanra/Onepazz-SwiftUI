@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct BecomeMemberView: View {
+    @CurrentTheme var theme
+
     @State private var selectedPlan: SubscriptionPlan? = .standard
     @State private var showPayment = false
 
@@ -18,7 +20,7 @@ struct BecomeMemberView: View {
                     // Title
                     Text("become_member".localized)
                         .font(.system(size: 34, weight: .bold))
-                        .foregroundStyle(AppColor.textPrimary)
+                        .foregroundStyle(Color(theme.colors.textPrimary))
                         .padding(.horizontal, Spacing.xl)
                         .padding(.top, Spacing.m)
 
@@ -65,12 +67,12 @@ struct BecomeMemberView: View {
                 } label: {
                     Text("continue_purchase".localized)
                         .font(.system(size: 17, weight: .semibold))
-                        .foregroundColor(Color(uiColor: .systemBackground))
+                        .foregroundColor(Color(theme.colors.background))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, Spacing.l)
                         .background(
                             RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
-                                .fill(Color.primary)
+                                .fill(Color(theme.colors.textPrimary))
                         )
                 }
                 .padding(.horizontal, Spacing.xl)
@@ -83,27 +85,27 @@ struct BecomeMemberView: View {
                     } label: {
                         Text("term_condition".localized)
                             .appFont(.body)
-                            .foregroundStyle(AppColor.textPrimary)
+                            .foregroundStyle(Color(theme.colors.textPrimary))
                     }
 
                     Text("/")
                         .appFont(.body)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
 
                     Button {
                         // Navigate to Policy
                     } label: {
                         Text("policy".localized)
                             .appFont(.body)
-                            .foregroundStyle(AppColor.textPrimary)
+                            .foregroundStyle(Color(theme.colors.textPrimary))
                     }
                 }
                 .padding(.bottom, Spacing.l)
             }
             .padding(.top, Spacing.l)
-            .background(Color(uiColor: .systemBackground))
+            .background(Color(theme.colors.background))
         }
-        .background(Color(uiColor: .systemBackground))
+        .background(Color(theme.colors.background))
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $showPayment) {
@@ -119,6 +121,8 @@ struct BecomeMemberView: View {
 // MARK: - Subscription Card
 
 struct SubscriptionCard: View {
+    @CurrentTheme var theme
+
     let plan: SubscriptionPlan
     let isSelected: Bool
     let action: () -> Void
@@ -144,7 +148,7 @@ struct SubscriptionCard: View {
                                 .appFont(.caption)
                         }
                     }
-                    .foregroundStyle(isSelected ? .white.opacity(0.9) : AppColor.textSecondary)
+                    .foregroundStyle(isSelected ? .white.opacity(0.9) : Color(theme.colors.textSecondary))
                 }
 
                 Spacer()
@@ -152,17 +156,17 @@ struct SubscriptionCard: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(plan.price)
                         .font(.system(size: 24, weight: .bold))
-                        .foregroundStyle(isSelected ? .white : AppColor.textPrimary)
+                        .foregroundStyle(isSelected ? .white : Color(theme.colors.textPrimary))
 
                     Text("monthly".localized)
                         .appFont(.caption)
-                        .foregroundStyle(isSelected ? .white.opacity(0.9) : AppColor.textSecondary)
+                        .foregroundStyle(isSelected ? .white.opacity(0.9) : Color(theme.colors.textSecondary))
                 }
             }
             .padding(Spacing.xl)
             .background(
                 RoundedRectangle(cornerRadius: Radius.l, style: .continuous)
-                    .fill(isSelected ? plan.backgroundColor : Color(uiColor: .secondarySystemBackground))
+                    .fill(isSelected ? plan.backgroundColor : Color(theme.colors.surface))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Radius.l, style: .continuous)

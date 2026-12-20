@@ -10,6 +10,7 @@ import SwiftUI
 /// Welcome header component
 /// Follows Single Responsibility Principle - displays user welcome section only
 struct WelcomeHeaderView: View {
+    @CurrentTheme var theme
     let user: HomeUser
 
     var body: some View {
@@ -17,29 +18,29 @@ struct WelcomeHeaderView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Welcome")
                     .appFont(.title2)
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textPrimary))
 
                 HStack(spacing: 4) {
                     Text("👋")
                     Text(user.name)
                         .appFont(.body)
-                        .foregroundStyle(AppColor.textPrimary)
+                        .foregroundStyle(Color(theme.colors.textPrimary))
                 }
             }
 
             Spacer()
 
             Circle()
-                .fill(Color.gray.opacity(0.3))
+                .fill(Color(theme.colors.surfaceVariant))
                 .frame(width: 56, height: 56)
                 .overlay(
                     Image(systemName: "person.fill")
                         .font(.system(size: 24))
-                        .foregroundColor(.gray.opacity(0.5))
+                        .foregroundColor(Color(theme.colors.textTertiary))
                 )
                 .overlay(
                     Circle()
-                        .strokeBorder(Color.white, lineWidth: 2)
+                        .strokeBorder(Color(theme.colors.background), lineWidth: 2)
                 )
         }
     }

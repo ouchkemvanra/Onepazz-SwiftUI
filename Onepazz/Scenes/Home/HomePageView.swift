@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct HomePageView: View {
+    @CurrentTheme var theme
+
     @State private var selectedActivityFilter: ActivityFilter = .all
 
     let user: HomeUser
@@ -38,7 +40,7 @@ struct HomePageView: View {
             .padding(.bottom, 100)
         }
         .scanButtonVisible(true)
-        .background(Color(.systemBackground))
+        .background(Color(theme.colors.background))
         .navigationDestination(for: PartnerRoute.self) { route in
             GymDetailView(gym: .mock)
         }
@@ -100,13 +102,15 @@ struct FeaturedContentGrid: View {
 // MARK: - Activity Section
 
 struct ActivitySection: View {
+    @CurrentTheme var theme
+
     @Binding var selectedFilter: ActivityFilter
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             Text("activity".localized)
                 .appFont(.title3)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: Spacing.m) {
@@ -126,12 +130,14 @@ struct ActivitySection: View {
 // MARK: - Recent Visit Section
 
 struct RecentVisitSection: View {
+    @CurrentTheme var theme
+
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             HStack {
                 Text("recent_visit".localized)
                     .appFont(.headline)
-                    .foregroundStyle(AppColor.textSecondary)
+                    .foregroundStyle(Color(theme.colors.textSecondary))
 
                 Spacer()
 
@@ -140,7 +146,7 @@ struct RecentVisitSection: View {
                 } label: {
                     Text("view_all".localized)
                         .appFont(.subhead)
-                        .foregroundStyle(Color.blue)
+                        .foregroundStyle(Color(theme.colors.accent))
                 }
             }
 
@@ -156,17 +162,19 @@ struct RecentVisitSection: View {
 }
 
 struct GymCard: View {
+    @CurrentTheme var theme
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // Gym Image
             ZStack(alignment: .topTrailing) {
                 Rectangle()
-                    .fill(Color.gray.opacity(0.3))
+                    .fill(Color(theme.colors.surfaceVariant))
                     .frame(width: 320, height: 180)
                     .overlay(
                         Image(systemName: "photo")
                             .font(.system(size: 40))
-                            .foregroundColor(.gray.opacity(0.5))
+                            .foregroundColor(Color(theme.colors.textTertiary))
                     )
                     .clipShape(
                         .rect(
@@ -186,7 +194,7 @@ struct GymCard: View {
                 .padding(.vertical, 4)
                 .background(
                     RoundedRectangle(cornerRadius: 4, style: .continuous)
-                        .fill(Color.red)
+                        .fill(Color(theme.colors.error))
                 )
                 .padding([.top, .trailing], Spacing.m)
             }
@@ -194,22 +202,22 @@ struct GymCard: View {
             // Gym Info
             HStack(spacing: Spacing.m) {
                 Circle()
-                    .fill(Color.gray.opacity(0.3))
+                    .fill(Color(theme.colors.surfaceVariant))
                     .frame(width: 48, height: 48)
                     .overlay(
                         Image(systemName: "dumbbell.fill")
                             .font(.system(size: 20))
-                            .foregroundColor(.gray.opacity(0.5))
+                            .foregroundColor(Color(theme.colors.textTertiary))
                     )
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Alpha Plus Fitness")
                         .appFont(.body)
-                        .foregroundStyle(AppColor.textPrimary)
+                        .foregroundStyle(Color(theme.colors.textPrimary))
 
                     Text("6:00 AM - 10:00 PM • 1 km away")
                         .appFont(.caption)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
                 }
 
                 Spacer()
@@ -220,16 +228,16 @@ struct GymCard: View {
                     Text("standard_member".localized)
                         .appFont(.caption)
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color(theme.colors.onPrimary))
                 .padding(.horizontal, Spacing.m)
                 .padding(.vertical, Spacing.xs)
                 .background(
                     RoundedRectangle(cornerRadius: Radius.s, style: .continuous)
-                        .fill(Color.black)
+                        .fill(Color(theme.colors.primary))
                 )
             }
             .padding(Spacing.l)
-            .background(Color(uiColor: .secondarySystemBackground))
+            .background(Color(theme.colors.surface))
             .clipShape(
                 .rect(
                     bottomLeadingRadius: Radius.l,
@@ -283,6 +291,8 @@ struct ActivityGridView: View {
 }
 
 struct ActivityGymCard: View {
+    @CurrentTheme var theme
+
     let name: String
     let hours: String
     let distance: String
@@ -293,12 +303,12 @@ struct ActivityGymCard: View {
             // Gym Image
             ZStack(alignment: .topTrailing) {
                 Rectangle()
-                    .fill(Color.gray.opacity(0.3))
+                    .fill(Color(theme.colors.surfaceVariant))
                     .frame(height: 180)
                     .overlay(
                         Image(systemName: "photo")
                             .font(.system(size: 40))
-                            .foregroundColor(.gray.opacity(0.5))
+                            .foregroundColor(Color(theme.colors.textTertiary))
                     )
                     .clipShape(
                         .rect(
@@ -317,7 +327,7 @@ struct ActivityGymCard: View {
                         .overlay(
                             Image(systemName: "arrow.right")
                                 .font(.system(size: 8, weight: .bold))
-                                .foregroundColor(.red)
+                                .foregroundColor(Color(theme.colors.error))
                         )
                 }
                 .foregroundStyle(.white)
@@ -325,7 +335,7 @@ struct ActivityGymCard: View {
                 .padding(.vertical, 6)
                 .background(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(Color.red.opacity(0.9))
+                        .fill(Color(theme.colors.error).opacity(0.9))
                 )
                 .padding([.top, .trailing], Spacing.m)
             }
@@ -333,22 +343,22 @@ struct ActivityGymCard: View {
             // Gym Info
             HStack(spacing: Spacing.m) {
                 Circle()
-                    .fill(Color.gray.opacity(0.3))
+                    .fill(Color(theme.colors.surfaceVariant))
                     .frame(width: 48, height: 48)
                     .overlay(
                         Image(systemName: "dumbbell.fill")
                             .font(.system(size: 20))
-                            .foregroundColor(.gray.opacity(0.5))
+                            .foregroundColor(Color(theme.colors.textTertiary))
                     )
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(name)
                         .appFont(.body)
-                        .foregroundStyle(AppColor.textPrimary)
+                        .foregroundStyle(Color(theme.colors.textPrimary))
 
                     Text("\(hours) \n\(distance)")
                         .appFont(.caption)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
                 }
 
                 Spacer()
@@ -359,16 +369,16 @@ struct ActivityGymCard: View {
                     Text(badge)
                         .appFont(.caption)
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Color(theme.colors.onPrimary))
                 .padding(.horizontal, Spacing.m)
                 .padding(.vertical, Spacing.xs)
                 .background(
                     RoundedRectangle(cornerRadius: Radius.s, style: .continuous)
-                        .fill(Color.black)
+                        .fill(Color(theme.colors.primary))
                 )
             }
             .padding(Spacing.l)
-            .background(Color(uiColor: .secondarySystemBackground))
+            .background(Color(theme.colors.surface))
             .clipShape(
                 .rect(
                     bottomLeadingRadius: Radius.l,
@@ -421,6 +431,8 @@ struct ActivityGridViewV2: View {
 }
 
 struct ActivityGymCardV2: View {
+    @CurrentTheme var theme
+
     let name: String
     let hours: String
     let distance: String
@@ -430,12 +442,12 @@ struct ActivityGymCardV2: View {
         ZStack(alignment: .bottom) {
             // Main gym image with overlay
             Rectangle()
-                .fill(Color.gray.opacity(0.3))
+                .fill(Color(theme.colors.surfaceVariant))
                 .frame(height: 220)
                 .overlay(
                     Image(systemName: "photo")
                         .font(.system(size: 50))
-                        .foregroundColor(.gray.opacity(0.5))
+                        .foregroundColor(Color(theme.colors.textTertiary))
                 )
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
 
@@ -452,7 +464,7 @@ struct ActivityGymCardV2: View {
                             .overlay(
                                 Image(systemName: "arrow.right")
                                     .font(.system(size: 8, weight: .bold))
-                                    .foregroundColor(.red)
+                                    .foregroundColor(Color(theme.colors.error))
                             )
                     }
                     .foregroundStyle(.white)
@@ -460,7 +472,7 @@ struct ActivityGymCardV2: View {
                     .padding(.vertical, 6)
                     .background(
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .fill(Color.red.opacity(0.9))
+                            .fill(Color(theme.colors.error).opacity(0.9))
                     )
                     .padding([.top, .trailing], Spacing.l)
                 }
@@ -473,12 +485,12 @@ struct ActivityGymCardV2: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(name)
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Color(theme.colors.textPrimary))
                             .lineLimit(2)
 
                         Text("\(hours)\n\(distance)")
                             .font(.system(size: 10))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color(theme.colors.textSecondary))
                             .lineLimit(2)
                     }
 
@@ -492,12 +504,12 @@ struct ActivityGymCardV2: View {
                             .font(.system(size: 10, weight: .medium))
                             .lineLimit(2)
                     }
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color(theme.colors.onPrimary))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
                     .background(
                         Capsule()
-                            .fill(Color.black)
+                            .fill(Color(theme.colors.primary))
                     )
                 }
             }

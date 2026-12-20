@@ -11,6 +11,7 @@ import SwiftUI
 /// Follows Single Responsibility Principle - only handles UI rendering
 /// Follows Dependency Inversion Principle - depends on ViewModel
 struct OTPVerificationView: View {
+    @CurrentTheme var theme
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel: OTPVerificationViewModel
     @FocusState private var focusedField: Int?
@@ -36,7 +37,7 @@ struct OTPVerificationView: View {
 
     var body: some View {
         ZStack {
-            Color(.systemGray6).ignoresSafeArea()
+            Color(theme.colors.background).ignoresSafeArea()
 
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xl) {
@@ -47,7 +48,7 @@ struct OTPVerificationView: View {
 
                         Text("verify_otp_message".localized(countryCode, phone.formattedAsKhPhone()))
                             .appFont(.subhead)
-                            .foregroundStyle(AppColor.textSecondary)
+                            .foregroundStyle(Color(theme.colors.textSecondary))
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
@@ -66,7 +67,7 @@ struct OTPVerificationView: View {
                     if let error = viewModel.errorMessage {
                         Text(error)
                             .appFont(.caption)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(Color(theme.colors.error))
                     }
 
                     // Verify button
@@ -81,7 +82,7 @@ struct OTPVerificationView: View {
                             // Actual content
                             if viewModel.isLoading {
                                 ProgressView()
-                                    .tint(.white)
+                                    .tint(Color(theme.colors.onPrimary))
                             } else {
                                 Text("verify".localized)
                             }
@@ -95,7 +96,7 @@ struct OTPVerificationView: View {
                     HStack {
                         Text("didnt_receive_code".localized)
                             .appFont(.subhead)
-                            .foregroundStyle(AppColor.textSecondary)
+                            .foregroundStyle(Color(theme.colors.textSecondary))
 
                         Button {
                             Task { await viewModel.resendOTP() }
@@ -106,11 +107,11 @@ struct OTPVerificationView: View {
                             } else if viewModel.canResend {
                                 Text("resend".localized)
                                     .appFont(.subhead)
-                                    .foregroundStyle(.blue)
+                                    .foregroundStyle(Color(theme.colors.accent))
                             } else {
                                 Text("resend_countdown".localized(viewModel.resendCountdown))
                                     .appFont(.subhead)
-                                    .foregroundStyle(AppColor.textSecondary)
+                                    .foregroundStyle(Color(theme.colors.textSecondary))
                             }
                         }
                         .disabled(!viewModel.canResend || viewModel.isResending)
@@ -131,31 +132,35 @@ struct OTPVerificationView: View {
         Binding(
             get: { viewModel.otpDigits[index] },
             set: { newValue in
-                let oldValue = viewModel.otpDigits[index]
-                viewModel.otpDigits[index] = newValue
-
-                // Trigger change handler
-                DispatchQueue.main.async {
-                    self.handleOTPChange(at: index, oldValue: oldValue, newValue: newValue)
-                }
+                // Handle synchronously so fast keystrokes never act on stale digits
+                handleOTPChange(at: index, oldValue: viewModel.otpDigits[index], newValue: newValue)
             }
         )
     }
 
     private func handleOTPChange(at index: Int, oldValue: String, newValue: String) {
-        // Only allow single digit
-        if newValue.count > 1 {
-            viewModel.otpDigits[index] = String(newValue.suffix(1))
-        }
-
-        // Move to next field if digit entered
-        if !newValue.isEmpty && index < 5 {
-            focusedField = index + 1
-        }
-
         // Move to previous field if deleted
-        if newValue.isEmpty && !oldValue.isEmpty && index > 0 {
-            focusedField = index - 1
+        if newValue.isEmpty {
+            viewModel.otpDigits[index] = ""
+            if !oldValue.isEmpty && index > 0 { focusedField = index - 1 }
+            return
+        }
+
+        // Fast typing appends to a filled box and SMS autofill/paste drops the whole code
+        // into one box, so spread the digits across the following boxes
+        let digits = newValue.filter(\.isNumber).map(String.init)
+        let keepsOldDigit = !oldValue.isEmpty && newValue.hasPrefix(oldValue) && digits.count > 1
+        let start = keepsOldDigit ? index + 1 : index
+        let incoming = keepsOldDigit ? Array(digits.dropFirst(oldValue.count)) : digits
+
+        viewModel.otpDigits[index] = keepsOldDigit ? oldValue : ""
+        for (offset, digit) in incoming.enumerated() where start + offset < 6 {
+            viewModel.otpDigits[start + offset] = digit
+        }
+
+        // Move to the field after the last digit entered
+        if !incoming.isEmpty {
+            focusedField = min(start + incoming.count, 5)
         }
     }
 }
@@ -164,23 +169,26 @@ struct OTPVerificationView: View {
 // Follows Single Responsibility Principle - handles single digit input only
 
 private struct OTPDigitField: View {
+    @CurrentTheme var theme
+
     @Binding var digit: String
     let isFocused: Bool
 
     var body: some View {
         TextField("", text: $digit)
             .keyboardType(.numberPad)
+            .textContentType(.oneTimeCode)
             .multilineTextAlignment(.center)
             .appFont(.title2)
             .frame(height: 56)
             .frame(maxWidth: .infinity)
             .background(
                 RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
-                    .fill(Color(.secondarySystemBackground))
+                    .fill(Color(theme.colors.surface))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
-                    .strokeBorder(isFocused ? Color.blue : Color.black.opacity(0.06), lineWidth: isFocused ? 2 : 1)
+                    .strokeBorder(isFocused ? Color(theme.colors.accent) : Color(theme.colors.border), lineWidth: isFocused ? 2 : 1)
             )
     }
 }

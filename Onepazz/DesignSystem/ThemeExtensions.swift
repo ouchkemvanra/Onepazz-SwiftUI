@@ -13,19 +13,68 @@ private struct ThemeManagerKey: EnvironmentKey {
     static let defaultValue: ThemeManager = ThemeManager()
 }
 
+/// Changes whenever the active theme changes, so views that read the theme redraw
+private struct ThemeRevisionKey: EnvironmentKey {
+    static let defaultValue: String = ""
+}
+
 extension EnvironmentValues {
     public var theme: ThemeManager {
         get { self[ThemeManagerKey.self] }
         set { self[ThemeManagerKey.self] = newValue }
     }
+
+    var themeRevision: String {
+        get { self[ThemeRevisionKey.self] }
+        set { self[ThemeRevisionKey.self] = newValue }
+    }
+}
+
+// MARK: - Property Wrapper
+
+/// The current theme, redrawing the view when the user switches theme
+/// Usage: `@CurrentTheme var theme` then `Color(theme.colors.primary)`
+/// Falls back to a default theme when no `.themed(_:)` ancestor exists, so it never crashes
+@propertyWrapper
+public struct CurrentTheme: DynamicProperty {
+    @Environment(\.theme) private var manager
+    // Declared so SwiftUI tracks it as a dependency of the view
+    @Environment(\.themeRevision) private var revision
+
+    public init() {}
+
+    public var wrappedValue: ThemeManager { manager }
 }
 
 // MARK: - View Extension
 
 extension View {
     /// Inject ThemeManager into environment
+    /// Views read it with `@CurrentTheme var theme`, which redraws them when the theme changes
     public func themed(_ themeManager: ThemeManager) -> some View {
-        self.environment(\.theme, themeManager)
+        ThemeProvider(themeManager: themeManager) { self }
+    }
+}
+
+/// Observes the theme manager and republishes its current theme into the environment
+private struct ThemeProvider<Content: View>: View {
+    @ObservedObject var themeManager: ThemeManager
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        content()
+            .environment(\.theme, themeManager)
+            .environment(\.themeRevision, themeManager.currentTheme.id)
+    }
+}
+
+// MARK: - Appearance
+
+extension ThemeConfiguration {
+    /// Whether the theme has a dark background, judged by its relative luminance
+    public var isDark: Bool {
+        let bg = colors.background
+        return 0.2126 * bg.red + 0.7152 * bg.green + 0.0722 * bg.blue < 0.5
     }
 }
 
@@ -56,7 +105,7 @@ extension View {
 
 /// Apply primary button style using theme
 public struct ThemedPrimaryButtonStyle: ButtonStyle {
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -71,7 +120,7 @@ public struct ThemedPrimaryButtonStyle: ButtonStyle {
 
 /// Apply secondary button style using theme
 public struct ThemedSecondaryButtonStyle: ButtonStyle {
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -86,7 +135,7 @@ public struct ThemedSecondaryButtonStyle: ButtonStyle {
 
 /// Apply card style using theme
 public struct ThemedCardModifier: ViewModifier {
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
     let highlighted: Bool
 
     public func body(content: Content) -> some View {

@@ -1,6 +1,8 @@
 import SwiftUI
 
 public struct EmptyStateView: View {
+    @CurrentTheme var theme
+
     let systemImage: String
     let title: String
     let message: String
@@ -15,11 +17,11 @@ public struct EmptyStateView: View {
         VStack(spacing: Spacing.s) {
             Image(systemName: systemImage)
                 .font(.system(size: 36, weight: .regular))
-                .foregroundStyle(AppColor.textSecondary)
+                .foregroundStyle(Color(theme.colors.textSecondary))
             Text(title).appFont(Typography.title2)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
             Text(message).appFont(Typography.subhead)
-                .foregroundStyle(AppColor.textSecondary)
+                .foregroundStyle(Color(theme.colors.textSecondary))
                 .multilineTextAlignment(.center)
         }
         .padding(Spacing.xl)

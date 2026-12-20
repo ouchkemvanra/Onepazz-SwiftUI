@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ActivityView: View {
+    @CurrentTheme var theme
+
     @State private var selectedDate = Date()
     @State private var currentMonth = Date()
 
@@ -28,7 +30,7 @@ struct ActivityView: View {
             }
             .padding(.top, Spacing.m)
         }
-        .background(Color(.systemGray6))
+        .background(Color(theme.colors.background))
         .navigationTitle("my_activity".localized)
         .navigationBarTitleDisplayMode(.large)
     }
@@ -37,6 +39,8 @@ struct ActivityView: View {
 // MARK: - Calendar View
 
 struct CalendarView: View {
+    @CurrentTheme var theme
+
     @Binding var currentMonth: Date
     @Binding var selectedDate: Date
 
@@ -49,7 +53,7 @@ struct CalendarView: View {
             HStack {
                 Text(monthYearString(from: currentMonth))
                     .appFont(.headline)
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textPrimary))
 
                 Spacer()
 
@@ -59,9 +63,9 @@ struct CalendarView: View {
                     } label: {
                         Image(systemName: "chevron.left")
                             .font(.system(size: 14))
-                            .foregroundColor(.white)
+                            .foregroundColor(Color(theme.colors.onPrimary))
                             .frame(width: 28, height: 28)
-                            .background(Circle().fill(Color.black))
+                            .background(Circle().fill(Color(theme.colors.primary)))
                     }
 
                     Button {
@@ -69,9 +73,9 @@ struct CalendarView: View {
                     } label: {
                         Image(systemName: "chevron.right")
                             .font(.system(size: 14))
-                            .foregroundColor(.white)
+                            .foregroundColor(Color(theme.colors.onPrimary))
                             .frame(width: 28, height: 28)
-                            .background(Circle().fill(Color.black))
+                            .background(Circle().fill(Color(theme.colors.primary)))
                     }
                 }
             }
@@ -81,7 +85,7 @@ struct CalendarView: View {
                 ForEach(daysOfWeek, id: \.self) { day in
                     Text(day)
                         .appFont(.caption)
-                        .foregroundStyle(AppColor.textSecondary)
+                        .foregroundStyle(Color(theme.colors.textSecondary))
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -99,7 +103,7 @@ struct CalendarView: View {
             }
         }
         .padding(Spacing.l)
-        .background(Color.white)
+        .background(Color(theme.colors.surface))
         .cornerRadius(Radius.l)
     }
 
@@ -135,6 +139,8 @@ struct CalendarView: View {
 }
 
 struct DayCell: View {
+    @CurrentTheme var theme
+
     let date: Date
     @Binding var selectedDate: Date
 
@@ -152,11 +158,11 @@ struct DayCell: View {
         } label: {
             Text("\(Calendar.current.component(.day, from: date))")
                 .appFont(.subhead)
-                .foregroundStyle(isSelected ? .white : AppColor.textPrimary)
+                .foregroundStyle(isSelected ? Color(theme.colors.onPrimary) : Color(theme.colors.textPrimary))
                 .frame(width: 40, height: 40)
                 .background(
                     Circle()
-                        .fill(isSelected ? Color.primary : (isToday ? Color.cyan.opacity(0.2) : Color.clear))
+                        .fill(isSelected ? Color(theme.colors.primary) : (isToday ? Color(theme.colors.cardHighlight) : Color.clear))
                 )
         }
     }
@@ -165,7 +171,7 @@ struct DayCell: View {
 // MARK: - Activity Chart Card
 
 struct ActivityChartCard: View {
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
 
     let moveCalories = 120
     let moveGoal = 290
@@ -263,7 +269,7 @@ struct ActivityChartCard: View {
 // MARK: - Activity Progress Row
 
 struct ActivityProgressRow: View {
-    @Environment(\.theme) var theme
+    @CurrentTheme var theme
 
     let title: String
     let value: String
@@ -306,6 +312,8 @@ struct ActivityProgressRow: View {
 // MARK: - Monthly Activities Card
 
 struct MonthlyActivitiesCard: View {
+    @CurrentTheme var theme
+
     let activities = [
         ActivityItem(name: "Elite Fitness (Toul Tom Poung)", checkInTime: "5:00 PM"),
         ActivityItem(name: "Elite Fitness (Toul Tom Poung)", checkInTime: "5:00 PM"),
@@ -315,7 +323,7 @@ struct MonthlyActivitiesCard: View {
         VStack(alignment: .leading, spacing: Spacing.l) {
             Text("january".localized)
                 .appFont(.headline)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
 
             VStack(spacing: Spacing.l) {
                 ForEach(activities) { activity in
@@ -324,34 +332,36 @@ struct MonthlyActivitiesCard: View {
             }
         }
         .padding(Spacing.l)
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(Color(theme.colors.surface))
         .cornerRadius(Radius.l)
         .scanButtonVisible(true)
     }
 }
 
 struct ActivityRow: View {
+    @CurrentTheme var theme
+
     let activity: ActivityItem
 
     var body: some View {
         HStack(spacing: Spacing.m) {
             Circle()
-                .fill(Color(uiColor: .tertiarySystemFill))
+                .fill(Color(theme.colors.surfaceVariant))
                 .frame(width: 48, height: 48)
                 .overlay(
                     Image(systemName: "dumbbell.fill")
                         .font(.system(size: 20))
-                        .foregroundColor(Color(uiColor: .secondaryLabel))
+                        .foregroundColor(Color(theme.colors.textSecondary))
                 )
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(activity.name)
                     .appFont(.body)
-                    .foregroundStyle(AppColor.textPrimary)
+                    .foregroundStyle(Color(theme.colors.textPrimary))
 
                 Text("check_in".localized(activity.checkInTime))
                     .appFont(.caption)
-                    .foregroundStyle(AppColor.textSecondary)
+                    .foregroundStyle(Color(theme.colors.textSecondary))
             }
 
             Spacer()

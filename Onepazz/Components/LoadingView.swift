@@ -1,6 +1,8 @@
 import SwiftUI
 
 public struct LoadingView: View {
+    @CurrentTheme var theme
+
     let message: String?
     let isFullscreen: Bool
     
@@ -13,7 +15,7 @@ public struct LoadingView: View {
         Group {
             if isFullscreen {
                 ZStack {
-                    AppColor.background.opacity(0.5).ignoresSafeArea()
+                    Color(theme.colors.background).opacity(0.5).ignoresSafeArea()
                     content.padding(Spacing.l)
                         .background(.ultraThinMaterial)
                         .clipShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
@@ -30,7 +32,7 @@ public struct LoadingView: View {
             ProgressView()
             Text(message ?? L10n.loading)
                 .appFont(Typography.body)
-                .foregroundStyle(AppColor.textPrimary)
+                .foregroundStyle(Color(theme.colors.textPrimary))
         }
         .padding(Spacing.m)
     }
