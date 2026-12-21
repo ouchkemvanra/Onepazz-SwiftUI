@@ -1,5 +1,5 @@
-import UIKit
 import Combine
+import UIKit
 
 final class GymsViewController: BaseViewController<GymsUIKitViewModel, ViewState<[Gym]>, GymsInput>, UITableViewDataSource, UITableViewDelegate {
     private let tableView = UITableView(frame: .zero, style: .insetGrouped)

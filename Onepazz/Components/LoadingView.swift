@@ -5,12 +5,12 @@ public struct LoadingView: View {
 
     let message: String?
     let isFullscreen: Bool
-    
+
     public init(message: String? = nil, isFullscreen: Bool = false) {
         self.message = message
         self.isFullscreen = isFullscreen
     }
-    
+
     public var body: some View {
         Group {
             if isFullscreen {
@@ -25,7 +25,7 @@ public struct LoadingView: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(message ?? L10n.loading))
     }
-    
+
     @ViewBuilder
     private var content: some View {
         HStack(spacing: Spacing.m) {

@@ -110,4 +110,4 @@ final class APIManager: APIServiceProtocol, TokenManagementProtocol {
     func setRefreshToken(_ token: String?) { tokenStore.refreshToken = token }
 }
 
-fileprivate struct Empty: Decodable { }
+private struct Empty: Decodable { }

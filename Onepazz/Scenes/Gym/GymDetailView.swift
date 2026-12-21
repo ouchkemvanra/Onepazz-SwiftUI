@@ -54,8 +54,8 @@ struct GymDetailView: View {
         .overlay(alignment: .bottom) {
             GetDirectionButton(address: gym.address)
         }
-        .toolbar(.hidden, for:.tabBar)
-        .scanButtonVisible(false) 
+        .toolbar(.hidden, for: .tabBar)
+        .scanButtonVisible(false)
         .customBackButton()
     }
 }
@@ -71,7 +71,7 @@ struct HeroCarouselView: View {
     var body: some View {
         VStack(spacing: 0) {
             TabView(selection: $selectedIndex) {
-                ForEach(Array(images.enumerated()), id: \.offset) { index, imageName in
+                ForEach(Array(images.enumerated()), id: \.offset) { index, _ in
                     GeometryReader { geo in
                         Rectangle()
                             .fill(Color(theme.colors.surfaceVariant))

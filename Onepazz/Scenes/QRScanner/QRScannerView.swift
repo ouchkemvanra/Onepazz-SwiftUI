@@ -5,8 +5,8 @@
 //  Created by Claude on 11/2/25.
 //
 
-import SwiftUI
 import AVFoundation
+import SwiftUI
 
 struct QRScannerView: View {
     @CurrentTheme var theme

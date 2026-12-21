@@ -1,5 +1,5 @@
-import Foundation
 import Combine
+import Foundation
 
 /// Application environment managing dependencies
 /// Follows Dependency Inversion Principle - depends on protocol abstractions
@@ -60,4 +60,4 @@ final class AppEnvironment: ObservableObject {
     var apiToken: String? { nil }
     var isAuthenticated: Bool { sessionManager.isAuthenticated }
 }
-    
+

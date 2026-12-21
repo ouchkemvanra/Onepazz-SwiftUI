@@ -1,7 +1,7 @@
-//import Foundation
+// import Foundation
 //
 ///// Manages background uploads/downloads with resume support via URLSession background configuration.
-//final class BackgroundTransferManager: NSObject {
+// final class BackgroundTransferManager: NSObject {
 //    static let shared = BackgroundTransferManager()
 //
 //    private lazy var session: URLSession = {
@@ -51,12 +51,12 @@
 //            .forEach { $0.cancel() }
 //        resumeStore.remove(id: id)
 //    }
-//}
+// }
 //
 //// MARK: Background Uploads
 ///// Enqueue a background upload using a prebuilt URLRequest (must include HTTPMethod, headers, body).
-//@discardableResult
-//func enqueueBackgroundUpload(request: URLRequest, id: String) -> URLSessionUploadTask {
+// @discardableResult
+// func enqueueBackgroundUpload(request: URLRequest, id: String) -> URLSessionUploadTask {
 //    var req = request
 //    // Ensure method defaults to POST for uploads if missing
 //    if req.httpMethod == nil { req.httpMethod = "POST" }
@@ -64,16 +64,16 @@
 //    task.taskDescription = id
 //    task.resume()
 //    return task
-//}
+// }
 //
 ///// Convenience: build a request from TargetType via RequestBuilder and enqueue.
-//@discardableResult
-//func enqueueBackgroundUpload(target: TargetType, token: String?, id: String) throws -> URLSessionUploadTask {
+// @discardableResult
+// func enqueueBackgroundUpload(target: TargetType, token: String?, id: String) throws -> URLSessionUploadTask {
 //    let req = try RequestBuilder.build(target, token: token)
 //    return enqueueBackgroundUpload(request: req, id: id)
-//}
+// }
 //
-//extension BackgroundTransferManager: URLSessionDownloadDelegate {
+// extension BackgroundTransferManager: URLSessionDownloadDelegate {
 //    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
 //        // Move file to a stable temp location and post notification
 //        let fm = FileManager.default
@@ -108,19 +108,19 @@
 //    // No error: treat as upload completion
 //    let id = task.taskDescription ?? ""
 //    NotificationCenter.default.post(name: .BackgroundUploadCompleted, object: id, userInfo: nil)
-//}
+// }
 //
 //
-//final class ResumeStore {
+// final class ResumeStore {
 //    private let base: URL = FileManager.default.temporaryDirectory.appendingPathComponent("resume", isDirectory: true)
 //    init() { try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true) }
 //    func path(for id: String) -> URL { base.appendingPathComponent(id) }
 //    func saveResumeData(_ data: Data, for id: String) { try? data.write(to: path(for: id)) }
 //    func loadResumeData(for id: String) -> Data? { try? Data(contentsOf: path(for: id)) }
 //    func remove(id: String) { try? FileManager.default.removeItem(at: path(for: id)) }
-//}
+// }
 //
-//extension Notification.Name {
+// extension Notification.Name {
 //    static let BackgroundDownloadProgress = Notification.Name("BackgroundDownloadProgress")
 //    static let BackgroundDownloadCompleted = Notification.Name("BackgroundDownloadCompleted")
 //    static let BackgroundDownloadFailed = Notification.Name("BackgroundDownloadFailed")
@@ -128,12 +128,12 @@
 //    static let BackgroundUploadCompleted = Notification.Name("BackgroundUploadCompleted")
 //    static let BackgroundUploadFailed = Notification.Name("BackgroundUploadFailed")
 //// Upload delegate callbacks
-//func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64,
+// func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64,
 //                totalBytesSent: Int64, totalBytesExpectedToSend: Int64) {
 //    let id = task.taskDescription ?? ""
 //    NotificationCenter.default.post(name: .BackgroundUploadProgress, object: id, userInfo: [
 //        "bytes": totalBytesSent,
 //        "total": totalBytesExpectedToSend
 //    ])
-//}
-//}
+// }
+// }

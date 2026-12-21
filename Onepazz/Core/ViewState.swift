@@ -13,8 +13,8 @@ enum ViewState<Value> {
     case failed(Error)
 
     var isLoading: Bool { if case .loading = self { return true } ; return false }
-    var value: Value?   { if case .loaded(let v) = self { return v } ; return nil }
-    var error: Error?   { if case .failed(let e) = self { return e } ; return nil }
+    var value: Value? { if case .loaded(let v) = self { return v } ; return nil }
+    var error: Error? { if case .failed(let e) = self { return e } ; return nil }
 
     func map<T>(_ transform: (Value) -> T) -> ViewState<T> {
         switch self {

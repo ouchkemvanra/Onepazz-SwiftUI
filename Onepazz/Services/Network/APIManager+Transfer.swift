@@ -25,7 +25,7 @@ extension APIManager {
                             continuation.yield(.init(fraction: frac, bytesSent: bytesSent, totalBytesExpected: total))
                         }
                         let session = URLSession(configuration: .default, delegate: delegate, delegateQueue: nil)
-                        let task = session.uploadTask(with: request, from: request.httpBody ?? Data()) { data, response, error in
+                        let task = session.uploadTask(with: request, from: request.httpBody ?? Data()) { _, response, error in
                             if let error = error {
                                 continuation.finish(throwing: error)
                                 return

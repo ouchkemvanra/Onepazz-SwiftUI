@@ -6,8 +6,8 @@
 //  Updated on 1/13/26 for OTP flow
 //
 
-import SwiftUI
 import Combine
+import SwiftUI
 
 /// ViewModel for Login screen
 /// Follows Single Responsibility Principle - manages login state and validation only

@@ -13,7 +13,7 @@ final class GymsRepository: GymsRepositoryProtocol {
 
         #if DEBUG
         func fetchGyms() async throws -> [Gym] {
-            return [Gym(id:"g1", name:"Onepazz Downtown", city:"Phnom Penh", isOpenNow:true)]
+            return [Gym(id: "g1", name: "Onepazz Downtown", city: "Phnom Penh", isOpenNow: true)]
         }
         #else
         func fetchGyms() async throws -> [Gym] {
@@ -21,4 +21,4 @@ final class GymsRepository: GymsRepositoryProtocol {
         }
         #endif
     }
-    
+

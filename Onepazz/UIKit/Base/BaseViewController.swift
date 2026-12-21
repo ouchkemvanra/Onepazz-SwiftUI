@@ -1,5 +1,5 @@
-import UIKit
 import Combine
+import UIKit
 
 /// A UIKit base controller that binds to a BaseViewModel's state.
 class BaseViewController<VM, State, Input>: UIViewController {

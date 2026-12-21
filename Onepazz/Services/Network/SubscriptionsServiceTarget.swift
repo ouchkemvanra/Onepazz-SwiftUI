@@ -7,6 +7,6 @@ import Foundation
         var httpMethod: HTTPMethod { .GET }
         var task: HTTPTask { .requestPlain }
         var headers: HTTPHeaders? { nil }
-        var defaultHeaders: HTTPHeaders? { ["Accept":"application/json"] }
+        var defaultHeaders: HTTPHeaders? { ["Accept": "application/json"] }
     }
-    
+

@@ -113,8 +113,8 @@ struct BecomeMemberView: View {
                 PaymentView(selectedPlan: selectedPlan)
             }
         }
-        .toolbar(.hidden, for:.tabBar)
-        .scanButtonVisible(false) 
+        .toolbar(.hidden, for: .tabBar)
+        .scanButtonVisible(false)
     }
 }
 

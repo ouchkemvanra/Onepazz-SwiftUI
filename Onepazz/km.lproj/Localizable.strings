@@ -157,3 +157,18 @@
 "terms_privacy_body" = "[អត្ថបទគំរូ] សង្ខេបពីរបៀបប្រមូល និងប្រើប្រាស់ទិន្នន័យផ្ទាល់ខ្លួន ហើយភ្ជាប់ទៅគោលការណ៍ឯកជនភាព។";
 "terms_contact_title" = "៦. ទំនាក់ទំនង";
 "terms_contact_body" = "[អត្ថបទគំរូ] បន្ថែមលេខទូរស័ព្ទជំនួយ អ៊ីមែល និង Telegram សម្រាប់សំណួរអំពីលក្ខខណ្ឌទាំងនេះ។";
+
+/* Activity Detail */
+"activity_detail_title" = "ព័ត៌មានលម្អិតនៃការចុះឈ្មោះ";
+"activity_visit_section" = "ការមកលេង";
+"activity_location_section" = "ទីតាំង";
+"activity_date" = "កាលបរិច្ឆេទ";
+"activity_check_in_time" = "ម៉ោងចូល";
+"activity_check_out_time" = "ម៉ោងចេញ";
+"activity_duration" = "រយៈពេល";
+"activity_no_checkout" = "មិនបានកត់ត្រា";
+"view_gym" = "មើលកន្លែងហាត់ប្រាណ";
+"duration_under_minute" = "< 1 នាទី";
+"duration_minutes" = "%d នាទី";
+"duration_hours" = "%d ម៉ោង";
+"duration_hours_minutes" = "%d ម៉ោង %d នាទី";

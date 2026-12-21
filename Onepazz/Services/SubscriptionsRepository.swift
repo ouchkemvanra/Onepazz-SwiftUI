@@ -13,7 +13,7 @@ final class SubscriptionsRepository: SubscriptionsRepositoryProtocol {
 
         #if DEBUG
         func fetch() async throws -> [Subscription] {
-            return [Subscription(id:"s1", name:"Pro Monthly")]
+            return [Subscription(id: "s1", name: "Pro Monthly")]
         }
         #else
         func fetch() async throws -> [Subscription] {
@@ -21,4 +21,4 @@ final class SubscriptionsRepository: SubscriptionsRepositoryProtocol {
         }
         #endif
     }
-    
+

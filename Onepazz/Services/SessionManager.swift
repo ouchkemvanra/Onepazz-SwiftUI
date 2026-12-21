@@ -5,8 +5,8 @@
 //  Created by Claude on 1/13/26.
 //
 
-import Foundation
 import Combine
+import Foundation
 
 /// Protocol for session management
 /// Follows Interface Segregation Principle - separate concern from authentication

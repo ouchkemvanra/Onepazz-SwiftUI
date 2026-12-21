@@ -1,0 +1,56 @@
+excluded:
+  - Pods
+  - DerivedData
+  - OnepazzTests
+  - Onepazz/App/Info.plist
+
+opt_in_rules:
+  - empty_count
+  - closure_spacing
+  - explicit_init
+  - first_where
+  - force_unwrapping
+  - overridden_super_call
+  - redundant_nil_coalescing
+  - sorted_imports
+  - unneeded_parentheses_in_closure_argument
+
+disabled_rules:
+  - todo
+
+line_length:
+  warning: 160
+  ignores_comments: true
+  ignores_urls: true
+
+file_length:
+  warning: 600
+
+type_body_length:
+  warning: 400
+
+function_body_length:
+  warning: 80
+
+cyclomatic_complexity:
+  warning: 15
+
+identifier_name:
+  min_length:
+    warning: 2
+  excluded:
+    - id
+    - x
+    - y
+    - i
+
+large_tuple:
+  warning: 3
+
+force_unwrapping:
+  severity: warning
+
+force_cast:
+  severity: warning
+
+reporter: xcode

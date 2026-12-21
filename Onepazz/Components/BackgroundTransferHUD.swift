@@ -1,7 +1,7 @@
-//import SwiftUI
-//import Combine
+// import SwiftUI
+// import Combine
 //
-//public final class BackgroundTransferObserver: ObservableObject {
+// public final class BackgroundTransferObserver: ObservableObject {
 //    @Published public var fraction: Double = 0
 //    @Published public var isVisible: Bool = false
 //    @Published public var title: String = ""
@@ -54,12 +54,12 @@
 //            }
 //            .store(in: &cancellables)
 //    }
-//}
+// }
 //
-//public struct BackgroundTransferHUD: View {
+// public struct BackgroundTransferHUD: View {
 //    @ObservedObject var obs: BackgroundTransferObserver
 //    public init(_ observer: BackgroundTransferObserver) { self.obs = observer }
 //    public var body: some View {
 //        ProgressOverlay(isPresented: .constant(obs.isVisible), fraction: obs.fraction, title: obs.title)
 //    }
-//}
+// }

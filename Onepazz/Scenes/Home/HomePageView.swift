@@ -41,7 +41,7 @@ struct HomePageView: View {
         }
         .scanButtonVisible(true)
         .background(Color(theme.colors.background))
-        .navigationDestination(for: PartnerRoute.self) { route in
+        .navigationDestination(for: PartnerRoute.self) { _ in
             GymDetailView(gym: .mock)
         }
     }
@@ -263,7 +263,7 @@ struct ActivityGridView: View {
             ("Olympic Pool", "6:00 AM - 8:00 PM", "1.5 km away", "Member", .pool),
             ("Aquatic Center", "7:00 AM - 9:00 PM", "2.5 km away", "Premium Member", .pool),
             ("Badminton Arena", "8:00 AM - 10:00 PM", "1 km away", "Member", .badminton),
-            ("Sport Court", "6:00 AM - 11:00 PM", "3 km away", "Standard Member", .badminton),
+            ("Sport Court", "6:00 AM - 11:00 PM", "3 km away", "Standard Member", .badminton)
         ]
 
         if selectedFilter == .all {
@@ -403,7 +403,7 @@ struct ActivityGridViewV2: View {
             ("Olympic Pool", "6:00 AM - 8:00 PM", "1.5 km away", "Member", .pool),
             ("Aquatic Center", "7:00 AM - 9:00 PM", "2.5 km away", "Premium Member", .pool),
             ("Badminton Arena", "8:00 AM - 10:00 PM", "1 km away", "Member", .badminton),
-            ("Sport Court", "6:00 AM - 11:00 PM", "3 km away", "Standard Member", .badminton),
+            ("Sport Court", "6:00 AM - 11:00 PM", "3 km away", "Standard Member", .badminton)
         ]
 
         if selectedFilter == .all {

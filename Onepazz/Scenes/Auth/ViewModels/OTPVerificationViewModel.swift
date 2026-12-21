@@ -5,8 +5,8 @@
 //  Created by Claude on 1/13/26.
 //
 
-import SwiftUI
 import Combine
+import SwiftUI
 
 /// ViewModel for OTP verification screen
 /// Follows Single Responsibility Principle - manages OTP verification state only

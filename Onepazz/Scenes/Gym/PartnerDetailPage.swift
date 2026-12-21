@@ -20,7 +20,7 @@ struct PartnerDetailPage: View {
                     .frame(height: 220)
                     .clipped()
                     .padding(.top, Spacing.m)
-                
+
                 // Gym Title
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     Text("Gym Fitness")
@@ -30,7 +30,7 @@ struct PartnerDetailPage: View {
                         .foregroundStyle(Color(theme.colors.textSecondary))
                 }
                 .padding(.horizontal, Spacing.l)
-                
+
                 // About
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     Text("About").appFont(.title3)
@@ -39,7 +39,7 @@ struct PartnerDetailPage: View {
                         .foregroundStyle(Color(theme.colors.textSecondary))
                 }
                 .padding(.horizontal, Spacing.l)
-                
+
                 // Facilities
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     Text("This place offers facilities such as:").appFont(.subhead)
@@ -51,7 +51,7 @@ struct PartnerDetailPage: View {
                     }
                 }
                 .padding(.horizontal, Spacing.l)
-                
+
                 // Address + Button
                 HStack {
                     Label("#12 street 310 Boeng Keng Kong, Phnom Penh", systemImage: "mappin.and.ellipse")
@@ -65,20 +65,20 @@ struct PartnerDetailPage: View {
                 .background(Color(theme.colors.background), in: RoundedRectangle(cornerRadius: Radius.l))
                 .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 4)
                 .padding(.horizontal, Spacing.l)
-                
+
                 Divider().padding(.horizontal)
-                
+
                 // Class Schedule
                 VStack(alignment: .leading, spacing: Spacing.m) {
                     Text("Class Schedule").appFont(.title3)
-                    
+
                     ScheduleRow(title: "Yoga class", day: "Every Thursday and Friday", time: "5:30 pm – 7:00 pm")
                     ScheduleRow(title: "Jumping Class", day: "Every Mon, Wed, Fri", time: "5:30 pm – 7:00 pm")
                 }
                 .padding(.horizontal, Spacing.l)
-                
+
                 Divider().padding(.horizontal)
-                
+
                 // Opening Hour
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     Text("Opening Hour").appFont(.title3)
@@ -90,19 +90,19 @@ struct PartnerDetailPage: View {
                         .foregroundStyle(Color(theme.colors.textSecondary))
                 }
                 .padding(.horizontal, Spacing.l)
-                
+
                 Divider().padding(.horizontal)
-                
+
                 // Rating & Reviews
                 VStack(alignment: .leading, spacing: Spacing.m) {
                     Text("Rating and Reviews").appFont(.title3)
-                    
+
                     HStack(alignment: .top, spacing: Spacing.m) {
                         Image("user_avatar") // Replace with your asset
                             .resizable()
                             .frame(width: 40, height: 40)
                             .clipShape(Circle())
-                        
+
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Tommy").appFont(.headline)
                             HStack {

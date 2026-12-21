@@ -1,5 +1,5 @@
-import UIKit
 import Combine
+import UIKit
 
 /// A UITableView base VC with Diffable Data Source and MVVM state binding.
 class BaseTableDiffableViewController<VM, State, Input, Section: Hashable, Item: Hashable>:
@@ -31,7 +31,7 @@ class BaseTableDiffableViewController<VM, State, Input, Section: Hashable, Item:
 
     /// Override to create and return a configured data source
     func makeDataSource() -> DataSource {
-        return DataSource(tableView: tableView) { tableView, indexPath, item in
+        return DataSource(tableView: tableView) { tableView, _, item in
             // Default cell; subclasses should override for custom cell configs
             let cell = tableView.dequeueReusableCell(withIdentifier: "cell") ??
                 UITableViewCell(style: .subtitle, reuseIdentifier: "cell")

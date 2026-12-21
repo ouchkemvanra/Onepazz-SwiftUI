@@ -18,20 +18,20 @@ extension DMSService: TargetType {
         }
     }
     var headers: HTTPHeaders? { nil }
-    var defaultHeaders: HTTPHeaders? { ["Accept":"application/json"] }
+    var defaultHeaders: HTTPHeaders? { ["Accept": "application/json"] }
 }
 
 extension DMSService {
     static func uploadDocuments(files: [(fileName: String, mimeType: String, data: Data)],
-                                meta: [String:String] = [:]) -> TargetType {
+                                meta: [String: String] = [:]) -> TargetType {
         struct Multi: TargetType {
-            let files: [(String,String,Data)]
-            let meta: [String:String]
+            let files: [(String, String, Data)]
+            let meta: [String: String]
             var baseURL: URL { APIEnvironment.current.baseURL }
             var path: String { "/v1/dms/upload" }
             var httpMethod: HTTPMethod { .POST }
             var headers: HTTPHeaders? { nil }
-            var defaultHeaders: HTTPHeaders? { ["Accept":"application/json"] }
+            var defaultHeaders: HTTPHeaders? { ["Accept": "application/json"] }
             var task: HTTPTask {
                 var parts: [MultipartPart] = []
                 for (name, mime, data) in files {

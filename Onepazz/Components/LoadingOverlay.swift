@@ -3,12 +3,12 @@ import SwiftUI
 public struct LoadingOverlay: ViewModifier {
     @Binding var isPresented: Bool
     let message: String?
-    
+
     public init(isPresented: Binding<Bool>, message: String? = nil) {
         self._isPresented = isPresented
         self.message = message
     }
-    
+
     public func body(content: Content) -> some View {
         ZStack {
             content

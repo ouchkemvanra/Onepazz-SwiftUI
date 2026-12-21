@@ -14,8 +14,8 @@ struct FeaturedCard: View {
     @CurrentTheme var theme
     let title: String
     let imageName: String
-    var badgeCount: Int? = nil
-    var viewCount: String? = nil
+    var badgeCount: Int?
+    var viewCount: String?
     var hasButton: Bool = false
     let isLarge: Bool
     var width: CGFloat

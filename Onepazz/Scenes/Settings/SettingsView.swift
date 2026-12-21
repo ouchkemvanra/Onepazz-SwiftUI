@@ -152,7 +152,7 @@ struct SettingsRow: View {
     @CurrentTheme var theme
     let icon: String
     let title: String
-    var value: String? = nil
+    var value: String?
     let destination: AnyView
 
     var body: some View {

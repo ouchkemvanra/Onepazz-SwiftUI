@@ -241,4 +241,4 @@ extension IconsConfig {
         xLarge: 48
     )
 }
-    
+

@@ -5,8 +5,8 @@
 //  Created by Claude on 2/8/26.
 //
 
-import SwiftUI
 import MapKit
+import SwiftUI
 
 struct AboutUsView: View {
     @Environment(\.dismiss) private var dismiss
@@ -108,8 +108,8 @@ struct AboutUsView: View {
         .navigationTitle("about_us".localized)
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
-        .toolbar(.hidden, for:.tabBar)
-        .scanButtonVisible(false) 
+        .toolbar(.hidden, for: .tabBar)
+        .scanButtonVisible(false)
     }
 }
 

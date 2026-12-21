@@ -314,10 +314,7 @@ struct ActivityProgressRow: View {
 struct MonthlyActivitiesCard: View {
     @CurrentTheme var theme
 
-    let activities = [
-        ActivityItem(name: "Elite Fitness (Toul Tom Poung)", checkInTime: "5:00 PM"),
-        ActivityItem(name: "Elite Fitness (Toul Tom Poung)", checkInTime: "5:00 PM"),
-    ]
+    var activities: [ActivityItem] = ActivityItem.mockList
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.l) {
@@ -327,7 +324,12 @@ struct MonthlyActivitiesCard: View {
 
             VStack(spacing: Spacing.l) {
                 ForEach(activities) { activity in
-                    ActivityRow(activity: activity)
+                    NavigationLink {
+                        ActivityDetailView(activity: activity)
+                    } label: {
+                        ActivityRow(activity: activity)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
@@ -342,6 +344,7 @@ struct ActivityRow: View {
     @CurrentTheme var theme
 
     let activity: ActivityItem
+    var formatter = ActivityTimeFormatter()
 
     var body: some View {
         HStack(spacing: Spacing.m) {
@@ -355,26 +358,24 @@ struct ActivityRow: View {
                 )
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(activity.name)
+                Text(activity.displayName)
                     .appFont(.body)
                     .foregroundStyle(Color(theme.colors.textPrimary))
+                    .multilineTextAlignment(.leading)
 
-                Text("check_in".localized(activity.checkInTime))
+                Text("check_in".localized(formatter.timeText(activity.checkInDate)))
                     .appFont(.caption)
                     .foregroundStyle(Color(theme.colors.textSecondary))
             }
 
             Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Color(theme.colors.textTertiary))
         }
+        .contentShape(Rectangle())
     }
-}
-
-// MARK: - Data Models
-
-struct ActivityItem: Identifiable {
-    let id = UUID()
-    let name: String
-    let checkInTime: String
 }
 
 // MARK: - Preview

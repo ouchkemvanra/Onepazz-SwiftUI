@@ -3,8 +3,8 @@
 //  Onepazz
 //
 
-import Foundation
 import Combine
+import Foundation
 
 /// Languages the app ships translations for
 enum AppLanguage: String, CaseIterable, Identifiable {

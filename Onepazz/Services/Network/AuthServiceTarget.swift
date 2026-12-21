@@ -42,4 +42,4 @@ extension AuthServiceTarget: TargetType {
     var headers: HTTPHeaders? { nil }
     var defaultHeaders: HTTPHeaders? { ["Accept": "application/json"] }
 }
-    
+

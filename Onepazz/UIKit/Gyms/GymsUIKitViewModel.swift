@@ -1,5 +1,5 @@
-import Foundation
 import Combine
+import Foundation
 
 enum GymsInput {
     case reload

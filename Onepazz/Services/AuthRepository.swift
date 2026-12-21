@@ -21,11 +21,11 @@ struct OTPRequestParam: Encodable {
 
 struct OTPVerifyParam: Encodable {
     let otp: String
-    
+
     enum CodingKeys: String, CodingKey {
         case otp = "token_verify"
     }
-    
+
 }
 
 struct OTPResponse: Decodable {
@@ -152,4 +152,4 @@ final class AuthRepository: AuthRepositoryProtocol {
         }
     }
 }
-    
+

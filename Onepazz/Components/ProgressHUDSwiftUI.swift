@@ -1,5 +1,5 @@
-import SwiftUI
 import Combine
+import SwiftUI
 
 public struct ProgressHUD: View {
     @CurrentTheme var theme
@@ -67,7 +67,7 @@ public final class UploadProgressController: ObservableObject {
     @Published public var isRunning = false
     @Published public var fraction: Double = 0
 
-    private var task: Task<Void, Never>? = nil
+    private var task: Task<Void, Never>?
 
     public init() { }
 

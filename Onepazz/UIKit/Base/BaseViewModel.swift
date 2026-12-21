@@ -1,5 +1,5 @@
-import Foundation
 import Combine
+import Foundation
 
 /// A generic base ViewModel with state + input stream and a derived output publisher.
 class BaseViewModel<State, Input>: ObservableObject {

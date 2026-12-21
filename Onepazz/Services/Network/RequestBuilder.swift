@@ -6,7 +6,7 @@ struct RequestBuilder {
         var request = URLRequest(url: url)
         request.httpMethod = target.httpMethod.rawValue
         var merged: HTTPHeaders = target.defaultHeaders ?? [:]
-        if let h = target.headers { for (k,v) in h { merged[k] = v } }
+        if let h = target.headers { for (k, v) in h { merged[k] = v } }
         if let token { merged["Authorization"] = "Basic \(token)" }
 
         switch target.task {
@@ -35,7 +35,7 @@ struct RequestBuilder {
             request.httpBody = multipartBody(parts: parts, boundary: boundary)
             merged["Content-Type"] = "multipart/form-data; boundary=\(boundary)"
         }
-        for (k,v) in merged { request.setValue(v, forHTTPHeaderField: k) }
+        for (k, v) in merged { request.setValue(v, forHTTPHeaderField: k) }
         return request
     }
 

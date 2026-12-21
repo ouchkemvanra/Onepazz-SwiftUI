@@ -42,7 +42,7 @@ struct ExploreView: View {
         .navigationTitle("explore".localized)
         .navigationBarTitleDisplayMode(.large)
         .scanButtonVisible(true)
-        .navigationDestination(for: PartnerRoute.self) { route in
+        .navigationDestination(for: PartnerRoute.self) { _ in
             GymDetailView(gym: .mock)
         }
     }
@@ -247,7 +247,7 @@ extension ExploreGym {
         ExploreGym(id: "2", name: "Gold's Gym", hours: "5:00 AM - 11:00 PM", distance: "2 km away", category: .all),
         ExploreGym(id: "3", name: "Fitness First", hours: "7:00 AM - 9:00 PM", distance: "3 km away", category: .all),
         ExploreGym(id: "4", name: "CrossFit Arena", hours: "6:00 AM - 10:00 PM", distance: "1.5 km away", category: .all),
-        ExploreGym(id: "5", name: "Yoga Studio", hours: "8:00 AM - 8:00 PM", distance: "2.5 km away", category: .all),
+        ExploreGym(id: "5", name: "Yoga Studio", hours: "8:00 AM - 8:00 PM", distance: "2.5 km away", category: .all)
     ]
 }
 

@@ -10,6 +10,23 @@ import SwiftUI
 // Observable class for scan button visibility
 class ScanButtonVisibility: ObservableObject {
     @Published var isVisible: Bool = true
+
+    /// Bumped on every request so a delayed "show" from a page being popped
+    /// can't override a "hide" from a page pushed right after it
+    private var latestRequest = 0
+
+    func request(_ visible: Bool, after delay: TimeInterval) {
+        latestRequest += 1
+        let request = latestRequest
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            guard let self, request == self.latestRequest else { return }
+            // Only publish real changes: re-publishing the same value re-renders the router,
+            // which re-runs this onAppear and loops forever
+            if self.isVisible != visible {
+                self.isVisible = visible
+            }
+        }
+    }
 }
 
 // View modifier to control scan button visibility
@@ -20,13 +37,7 @@ struct ScanButtonVisibilityModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onAppear {
-                DispatchQueue.main.asyncAfter(deadline: .now() + (isVisible ? 0.5 : 0)) {
-                    // Only publish real changes: re-publishing the same value re-renders the router,
-                    // which re-runs this onAppear and loops forever
-                    if scanButtonVisibility.isVisible != isVisible {
-                        scanButtonVisibility.isVisible = isVisible
-                    }
-                }
+                scanButtonVisibility.request(isVisible, after: isVisible ? 0.5 : 0)
             }
     }
 }

@@ -157,3 +157,18 @@
 "terms_privacy_body" = "[占位] 概述个人数据的收集和使用方式，并链接到隐私政策。";
 "terms_contact_title" = "6. 联系方式";
 "terms_contact_body" = "[占位] 添加客服电话、电子邮件和 Telegram，以便咨询这些条款。";
+
+/* Activity Detail */
+"activity_detail_title" = "签到详情";
+"activity_visit_section" = "到访";
+"activity_location_section" = "位置";
+"activity_date" = "日期";
+"activity_check_in_time" = "签到时间";
+"activity_check_out_time" = "签出时间";
+"activity_duration" = "时长";
+"activity_no_checkout" = "未记录";
+"view_gym" = "查看健身房";
+"duration_under_minute" = "< 1 分钟";
+"duration_minutes" = "%d 分钟";
+"duration_hours" = "%d 小时";
+"duration_hours_minutes" = "%d 小时 %d 分钟";

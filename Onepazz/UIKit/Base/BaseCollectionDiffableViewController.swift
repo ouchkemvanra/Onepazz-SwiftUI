@@ -1,5 +1,5 @@
-import UIKit
 import Combine
+import UIKit
 
 /// A UICollectionView base VC with Diffable Data Source and MVVM state binding.
 class BaseCollectionDiffableViewController<VM, State, Input, Section: Hashable, Item: Hashable>:
@@ -36,7 +36,7 @@ class BaseCollectionDiffableViewController<VM, State, Input, Section: Hashable, 
         ])
 
         // Default registration
-        let reg = UICollectionView.CellRegistration<UICollectionViewListCell, Item> { cell, indexPath, item in
+        let reg = UICollectionView.CellRegistration<UICollectionViewListCell, Item> { cell, _, item in
             var cfg = cell.defaultContentConfiguration()
             cfg.text = "\(item)"
             cell.contentConfiguration = cfg

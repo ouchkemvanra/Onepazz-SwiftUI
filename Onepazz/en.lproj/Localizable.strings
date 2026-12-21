@@ -176,3 +176,18 @@
 "terms_privacy_body" = "[Placeholder] Summarize how personal data is collected and used, and link to the privacy policy.";
 "terms_contact_title" = "6. Contact";
 "terms_contact_body" = "[Placeholder] Add the support phone number, email and Telegram for questions about these terms.";
+
+/* Activity Detail */
+"activity_detail_title" = "Check-in Details";
+"activity_visit_section" = "Visit";
+"activity_location_section" = "Location";
+"activity_date" = "Date";
+"activity_check_in_time" = "Check-in";
+"activity_check_out_time" = "Check-out";
+"activity_duration" = "Duration";
+"activity_no_checkout" = "Not recorded";
+"view_gym" = "View Gym";
+"duration_under_minute" = "< 1 min";
+"duration_minutes" = "%d min";
+"duration_hours" = "%dh";
+"duration_hours_minutes" = "%dh %dm";
